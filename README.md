@@ -2,7 +2,7 @@
 
 A martial-arts-themed study tracker. Study to earn **Qi**, rise through **seven cultivation realms**, and keep your daily streak alive.
 
-**Play it:** https://YOURUSERNAME.github.io/wudao-pavilion/
+**Play it:** https://jlarye788.github.io/wudao-pavilion/
 
 ## How it works
 - **Choose your art.** Pick a subject and a difficulty: Light Review (1× Qi), Deep Practice (2× Qi) or Boss / Exam Prep (3× Qi).
