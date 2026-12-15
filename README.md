@@ -24,4 +24,4 @@ Open the link in Safari (iPhone) or Chrome (Android), then choose **Add to Home 
 ## Tech
 Plain HTML, CSS and JavaScript in a single page. No frameworks, no build step.
 
-© 2026 YOUR NAME. All rights reserved.
+© 2026 LARYEA JEFFERY. All rights reserved.
