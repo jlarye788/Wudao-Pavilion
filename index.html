@@ -1924,6 +1924,74 @@ html { overflow-x: clip; }
 .history-filters select { flex: 1; min-width: 0; }
 .records-body .stats-strip { grid-template-columns: repeat(2, 1fr); }
 
+/* ===== Glass header: blue-black crystal with rose-gold ===== */
+:root { --rose-gold: #f1c3b0; --rose-glow: 241, 195, 176; --glass-ink: 12, 18, 36; }
+.sect-header { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; }
+.header-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px; }
+.glass-btn, .glass-chip {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18); color: #f4f6ff;
+  background: linear-gradient(155deg, rgba(125, 150, 255, 0.2) 0%, rgba(var(--glass-ink), 0.74) 55%, rgba(8, 12, 26, 0.86) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(150, 170, 255, 0.08), 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.glass-btn::before, .glass-chip::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.07) 28%, transparent 48%);
+}
+.glass-btn > *, .glass-chip > * { position: relative; z-index: 1; }
+.glass-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px;
+  border-radius: var(--radius-sm); font-family: inherit; font-size: 0.87rem; font-weight: 600; cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease; -webkit-tap-highlight-color: transparent;
+}
+.glass-btn .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--rose-gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.glass-btn .icon-slot { display: inline-flex; }
+.glass-btn:hover { transform: translateY(-1px); filter: brightness(1.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.45), 0 10px 26px rgba(0,0,0,.5), 0 0 18px rgba(var(--rose-glow), 0.22); }
+.glass-btn:active { transform: scale(0.95); filter: brightness(1.15);
+  box-shadow: inset 0 2px 10px rgba(255,255,255,.32), inset 0 0 24px rgba(var(--rose-glow), .38), 0 0 28px rgba(var(--rose-glow), .6); }
+.glass-btn:focus-visible { outline: 2px solid var(--rose-gold); outline-offset: 2px; }
+.glass-pill { border-radius: 999px; }
+.glass-pill[aria-pressed="false"] { opacity: 0.7; }
+.glass-round { width: 46px; height: 46px; padding: 0; border-radius: 50%; }
+.glass-round .ic { width: 22px; height: 22px; }
+.glass-rose {
+  background: linear-gradient(155deg, rgba(255, 218, 200, 0.6) 0%, rgba(214, 150, 134, 0.42) 50%, rgba(122, 62, 74, 0.5) 100%);
+  border-color: rgba(255, 224, 210, 0.6); color: #fff; text-shadow: 0 1px 2px rgba(60, 20, 30, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(90,40,50,.5), 0 8px 24px rgba(0,0,0,.45), 0 0 20px rgba(var(--rose-glow), .28);
+}
+.glass-rose .ic { stroke: #fff; }
+.glass-chip { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; }
+.sect-header .cultivator-badge.glass-chip { background: linear-gradient(155deg, rgba(125,150,255,.2) 0%, rgba(var(--glass-ink), .74) 55%, rgba(8,12,26,.86) 100%); border-color: rgba(255,255,255,.18); }
+.sect-header .cultivator-badge .label-tiny { color: var(--rose-gold); }
+.sect-header .cultivator-badge strong { color: #fff; }
+.draw-badge { min-width: 20px; height: 20px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 999px; background: var(--rose-gold); color: #2a1218; font-size: 0.72rem; font-weight: 700; text-shadow: none; }
+.glass-btn.draw-pill { animation: rosePulse 1.7s ease-in-out infinite; }
+.glass-btn.hidden { display: none !important; }
+@keyframes rosePulse { 0%,100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 8px 24px rgba(0,0,0,.45), 0 0 0 0 rgba(var(--rose-glow), .55); } 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 8px 24px rgba(0,0,0,.45), 0 0 0 10px rgba(var(--rose-glow), 0); } }
+@media (max-width: 760px) {
+  .sect-header { grid-template-columns: 1fr auto; }
+  .brand-lockup { grid-column: 1; grid-row: 1; }
+  #btn-dao-controls { grid-column: 2; grid-row: 1; }
+  .header-controls { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .glass-btn, .glass-btn.draw-pill { transition: none; animation: none; } }
+
+/* ===== Cards: thin rose-gold glass edge (main realm card and every panel) ===== */
+.card {
+  --rim-a: rgba(255, 228, 214, 0.9); --rim-b: rgba(241, 195, 176, 0.28); --rim-c: rgba(255, 255, 255, 0.14);
+  border-color: rgba(241, 195, 176, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(241, 195, 176, 0.06), 0 0 28px rgba(241, 195, 176, 0.14), 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+.card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 2;
+  background: linear-gradient(135deg, var(--rim-a) 0%, var(--rim-b) 28%, var(--rim-c) 50%, var(--rim-b) 72%, var(--rim-a) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.realm-hero.deviation-state { --rim-a: rgba(255, 150, 140, 0.95); --rim-b: rgba(224, 82, 82, 0.4); --rim-c: rgba(255, 200, 190, 0.2); }
+.card::before { display: none; }
+
 </style>
 
 <style>
@@ -1971,23 +2039,20 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
       </div>
 
       <div class="header-controls">
-        <div class="cultivator-badge" title="Total Accumulated Qi">
+        <div class="cultivator-badge glass-chip" title="Total Accumulated Qi">
           <span class="label-tiny">Dantian Total</span>
           <strong id="header-total-qi" class="mono">0 Qi</strong>
         </div>
-        <button id="btn-open-draw" class="btn btn-gold-glow btn-sm draw-pill hidden" type="button">🎴 Lucky Draw <span id="draw-count">1</span></button>
-        <button id="btn-sound-toggle" class="btn btn-icon-pill" type="button" aria-pressed="true" title="Toggle Singing Bowl Chime">
-          <span id="sound-icon">🔔</span>
+        <button id="btn-open-draw" class="glass-btn glass-rose draw-pill hidden" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.1 5.4L20 10l-4.6 3.6L17 19l-5-3.2L7 19l1.6-5.4L4 10l5.9-1.6z"/></svg><span>Lucky Draw</span><span id="draw-count" class="draw-badge">1</span></button>
+        <button id="btn-sound-toggle" class="glass-btn glass-pill" type="button" aria-pressed="true" title="Toggle Singing Bowl Chime">
+          <span id="sound-icon" class="icon-slot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span>
           <span id="sound-label">Chime On</span>
         </button>
-        <button id="btn-records-modal" class="btn btn-ghost-gold" type="button">📊 Records</button>
-        <button id="btn-subjects-modal" class="btn btn-ghost-gold" type="button">
-          Manage Subjects
-        </button>
-        <button id="btn-dao-controls" class="btn btn-ghost-gold" type="button">
-          Sect Settings
-        </button>
+        <button id="btn-records-modal" class="glass-btn glass-rose" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/><path d="M3 20.5h18"/></svg><span>Records</span></button>
+        <button id="btn-subjects-modal" class="glass-btn" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/></svg><span>Manage Subjects</span></button>
       </div>
+
+      <button id="btn-dao-controls" class="glass-btn glass-round" type="button" aria-label="Sect Settings" title="Sect Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.9"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M5.4 18.6L7 17M17 7l1.6-1.6"/></svg></button>
     </header>
 
     <!-- Primary Cultivation Realm Hero Card -->
@@ -2762,6 +2827,9 @@ window.REALM_EMBLEMS = {
     'G. Chemistry'
   ];
 
+  const ICON_BELL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
+  const ICON_BELL_OFF = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M4 4l16 16"/></svg>';
+
   /* -------------------- Date Helpers -------------------- */
   function getLocalDateStr(dateObj = new Date()) {
     const y = dateObj.getFullYear();
@@ -2829,6 +2897,7 @@ window.REALM_EMBLEMS = {
       restDays: [],
       doubleQiNext: false,
       qiRemainder: 0,
+      activeTimer: null,
       cultivatorName: '',
       ambience: { mode: 'off', volume: 50 },
       titles: [],
@@ -2862,6 +2931,7 @@ window.REALM_EMBLEMS = {
       if (!merged.quests || typeof merged.quests !== 'object' || !Array.isArray(merged.quests.items)) merged.quests = { date: '', items: [], rerolls: 0 };
       merged.doubleQiNext = merged.doubleQiNext === true;
       merged.qiRemainder = Math.max(0, Math.min(1, Number(merged.qiRemainder) || 0));
+      if (!merged.activeTimer || typeof merged.activeTimer !== 'object') merged.activeTimer = null;
       merged.cultivatorName = typeof merged.cultivatorName === 'string' ? merged.cultivatorName.slice(0, 24) : '';
       if (!merged.ambience || typeof merged.ambience !== 'object') merged.ambience = { mode: 'off', volume: 50 };
       if (!['off', 'auto', 'rain', 'brown', 'fire', 'electronic'].includes(merged.ambience.mode)) merged.ambience.mode = 'off';
@@ -3250,8 +3320,24 @@ window.REALM_EMBLEMS = {
     presetMinutes: 25,
     status: 'idle', // 'idle' | 'running' | 'paused'
     elapsedSeconds: 0,
-    intervalId: null
+    intervalId: null,
+    anchorMs: 0 // the clock time the session would have started at; elapsed time is always measured from this
   };
+  const MAX_TIMER_SECONDS = 12 * 3600;
+
+  // Elapsed time comes from the real clock, so it stays correct even if the phone pauses this page in the background
+  function syncElapsed() {
+    if (timer.status !== 'running') return;
+    timer.elapsedSeconds = Math.min(MAX_TIMER_SECONDS, Math.max(0, Math.floor((Date.now() - timer.anchorMs) / 1000)));
+  }
+
+  function persistTimer() {
+    state.activeTimer = timer.status === 'idle' ? null : {
+      status: timer.status, mode: timer.mode, presetMinutes: timer.presetMinutes,
+      elapsedSeconds: timer.elapsedSeconds, anchorMs: timer.anchorMs
+    };
+    saveState();
+  }
 
   function formatMMSS(totalSeconds) {
     const s = Math.max(0, Math.floor(totalSeconds));
@@ -3317,23 +3403,31 @@ window.REALM_EMBLEMS = {
   function startTimer() {
     if (timer.status === 'running') return;
     timer.status = 'running';
+    timer.anchorMs = Date.now() - timer.elapsedSeconds * 1000;
     clearInterval(timer.intervalId);
-    timer.intervalId = setInterval(() => {
-      timer.elapsedSeconds += 1;
-      if (timer.mode === 'countdown' && timer.elapsedSeconds >= timer.presetMinutes * 60) {
-        completeTimerSession(true);
-        return;
-      }
-      updateTimerUI();
-    }, 1000);
+    timer.intervalId = setInterval(tickTimer, 1000);
+    persistTimer();
+    updateTimerUI();
+  }
+
+  function tickTimer(returnedFromAway = false) {
+    if (timer.status !== 'running') return;
+    syncElapsed();
+    if (timer.mode === 'countdown' && timer.elapsedSeconds >= timer.presetMinutes * 60) {
+      if (returnedFromAway === true) showToast('Your session finished while you were away. Well done!', 'jade');
+      completeTimerSession(true);
+      return;
+    }
     updateTimerUI();
   }
 
   function pauseTimer() {
     if (timer.status !== 'running') return;
+    syncElapsed();
     timer.status = 'paused';
     clearInterval(timer.intervalId);
     timer.intervalId = null;
+    persistTimer();
     updateTimerUI();
   }
 
@@ -3342,16 +3436,19 @@ window.REALM_EMBLEMS = {
     timer.intervalId = null;
     timer.status = 'idle';
     timer.elapsedSeconds = 0;
+    persistTimer();
     updateTimerUI();
   }
 
   function completeTimerSession(autoCompleted = false) {
+    syncElapsed();
     if (!autoCompleted && timer.elapsedSeconds < 30) {
       showToast('Nothing to record yet. Sessions under 30 seconds are not logged.', 'gold');
       return;
     }
     clearInterval(timer.intervalId);
     timer.intervalId = null;
+    state.activeTimer = null;
 
     const mins = autoCompleted
       ? timer.presetMinutes
@@ -3369,6 +3466,23 @@ window.REALM_EMBLEMS = {
     el.inputSessionNote.value = '';
     timer.status = 'idle';
     timer.elapsedSeconds = 0;
+    updateTimerUI();
+  }
+
+  function restoreTimer() {
+    const t = state.activeTimer;
+    if (!t || (t.status !== 'running' && t.status !== 'paused')) { state.activeTimer = null; return; }
+    const stale = t.status === 'running' && Date.now() - t.anchorMs > MAX_TIMER_SECONDS * 1000;
+    if (stale || !(t.anchorMs > 0 || t.status === 'paused')) { state.activeTimer = null; saveState(); return; }
+    setTimerMode(t.mode === 'stopwatch' ? 'stopwatch' : 'countdown');
+    setPresetMinutes(t.presetMinutes);
+    timer.elapsedSeconds = Math.max(0, Math.floor(Number(t.elapsedSeconds) || 0));
+    if (t.status === 'paused') { timer.status = 'paused'; updateTimerUI(); return; }
+    timer.anchorMs = t.anchorMs;
+    timer.status = 'running';
+    clearInterval(timer.intervalId);
+    timer.intervalId = setInterval(tickTimer, 1000);
+    tickTimer(true);
     updateTimerUI();
   }
 
@@ -3428,7 +3542,7 @@ window.REALM_EMBLEMS = {
     const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let W = 0, H = 0, mode = null, parts = [], last = 0, running = false;
-    let sparks = [], sparkT = 0, bolt = null, boltAge = 0, nextBolt = 3, flash = 0, shoot = null, nextShoot = 4, swapTimer = 0;
+    let sparks = [], sparkT = 0, eruptT = 3, eruptX = 0, eruptFlash = 0, bolt = null, boltAge = 0, nextBolt = 3, flash = 0, shoot = null, nextShoot = 4, swapTimer = 0;
     const R = (a, b) => a + Math.random() * (b - a);
 
     function resize() {
@@ -3454,7 +3568,21 @@ window.REALM_EMBLEMS = {
       if (!cfg) return;
       for (let i = 0; i < cfg.n; i++) parts.push(cfg.make(true));
       if (realm === 'nascent-soul') for (let i = 0; i < 7; i++) MISTS.push({ x: R(0, W), y: R(0, H), r: R(220, 460), vx: R(-9, 9), vy: R(-4, 4) });
-      sparks = []; sparkT = 0; bolt = null; flash = 0; shoot = null; nextBolt = R(1.5, 3.5); nextShoot = R(2, 4);
+      sparks = []; sparkT = 0; eruptT = 2.5; eruptFlash = 0; bolt = null; flash = 0; shoot = null; nextBolt = R(1.5, 3.5); nextShoot = R(2, 4);
+    }
+
+    // a pre-drawn glowing dot, much cheaper than building a gradient for every spark on every frame
+    let spriteCanvas = null;
+    function sprite(x, y, r, a) {
+      if (!spriteCanvas) {
+        spriteCanvas = document.createElement('canvas'); spriteCanvas.width = spriteCanvas.height = 64;
+        const c = spriteCanvas.getContext('2d'), g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, 'rgba(255,245,210,1)'); g.addColorStop(0.3, 'rgba(255,170,70,0.75)'); g.addColorStop(1, 'rgba(255,80,20,0)');
+        c.fillStyle = g; c.fillRect(0, 0, 64, 64);
+      }
+      ctx.globalAlpha = Math.max(0, Math.min(1, a));
+      ctx.drawImage(spriteCanvas, x - r, y - r, r * 2, r * 2);
+      ctx.globalAlpha = 1;
     }
 
     function glow(x, y, r, col, a) {
@@ -3497,20 +3625,34 @@ window.REALM_EMBLEMS = {
         });
       }
       if (mode === 'body-tempering') {
-        sparkT -= dt;
-        if (sparkT <= 0) {
-          sparkT = R(0.5, 1.4);
-          const bx = R(W * 0.05, W * 0.95), by = H + 5, cnt = Math.floor(R(7, 14));
-          for (let i = 0; i < cnt; i++) sparks.push({ x: bx, y: by, vx: R(-150, 150), vy: -R(260, 520), life: 0, max: R(1.3, 2.4), r: R(0.8, 1.8) });
+        // forge sparks: bigger bursts that arc and fall, plus an occasional volcanic eruption
+        sparkT -= dt; eruptT -= dt;
+        const launch = (x, count, spread, vyMin, vyMax, rMin, rMax, lifeMin, lifeMax) => {
+          for (let i = 0; i < count && sparks.length < 320; i++) {
+            sparks.push({ x: x + R(-18, 18), y: H + 6, vx: R(-spread, spread), vy: -R(vyMin, vyMax), life: 0, max: R(lifeMin, lifeMax), r: R(rMin, rMax) });
+          }
+        };
+        if (sparkT <= 0) { sparkT = R(0.6, 1.5); launch(R(W * 0.05, W * 0.95), Math.floor(R(12, 22)), 260, 480, 900, 2, 4.6, 1.5, 2.8); }
+        if (eruptT <= 0) {
+          eruptT = R(7, 12); eruptX = R(W * 0.2, W * 0.8); eruptFlash = 1;
+          launch(eruptX, Math.floor(R(70, 110)), 380, 700, 1350, 2.4, 6, 1.9, 3.4);
+          for (let i = 0; i < 6; i++) sparks.push({ x: eruptX + R(-30, 30), y: H + 10, vx: R(-230, 230), vy: -R(650, 1050), life: 0, max: R(2.2, 3.6), r: R(7, 11), bomb: true });
+        }
+        if (eruptFlash > 0) {
+          const g = ctx.createRadialGradient(eruptX, H, 10, eruptX, H, W * 0.55);
+          g.addColorStop(0, `rgba(255,150,50,${0.5 * eruptFlash})`); g.addColorStop(1, 'rgba(255,90,20,0)');
+          ctx.fillStyle = g; ctx.fillRect(0, H * 0.4, W, H * 0.6);
+          eruptFlash -= dt * 0.9;
         }
         for (let i = sparks.length - 1; i >= 0; i--) {
           const s = sparks[i];
-          s.vy += 560 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.life += dt;
-          if (s.life > s.max || s.y > H + 20) { sparks.splice(i, 1); continue; }
+          s.vy += 640 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.life += dt;
+          if (s.life > s.max || s.y > H + 30) { sparks.splice(i, 1); continue; }
           const k = 1 - s.life / s.max;
-          ctx.strokeStyle = `rgba(255,${Math.round(120 + 100 * k)},60,${0.85 * k})`; ctx.lineWidth = s.r;
-          ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 0.03, s.y - s.vy * 0.03); ctx.stroke();
-          glow(s.x, s.y, s.r * 3.5, '255,150,70', 0.35 * k);
+          ctx.strokeStyle = `rgba(255,${Math.round(110 + 110 * k)},50,${0.9 * k})`; ctx.lineWidth = s.r * 0.7;
+          ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 0.035, s.y - s.vy * 0.035); ctx.stroke();
+          sprite(s.x, s.y, s.r * (s.bomb ? 4 : 3.6), (s.bomb ? 0.9 : 0.6) * k);
         }
       }
       if (mode === 'core-formation') {
@@ -3759,7 +3901,7 @@ window.REALM_EMBLEMS = {
 
     // Sound toggle
     el.btnSoundToggle.setAttribute('aria-pressed', String(state.soundEnabled));
-    el.soundIcon.textContent = state.soundEnabled ? '🔔' : '🔕';
+    el.soundIcon.innerHTML = state.soundEnabled ? ICON_BELL : ICON_BELL_OFF;
     el.soundLabel.textContent = state.soundEnabled ? 'Chime On' : 'Muted';
   }
 
@@ -5094,6 +5236,7 @@ window.REALM_EMBLEMS = {
         return;
       }
       state = normalizeState(obj);
+      state.activeTimer = null; // a backup should never restart a timer
       saveState();
       resetTimer();
       renderAll();
@@ -5174,6 +5317,10 @@ window.REALM_EMBLEMS = {
     wireEvents();
     initInsights();
     initExtras();
+    document.addEventListener('touchstart', () => {}, { passive: true }); // lets iPhone show the button press glow
+    restoreTimer();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tickTimer(true); });
+    window.addEventListener('pageshow', () => tickTimer(true));
     initRealmCard();
     initRecords();
     initAmbience();
