@@ -1992,6 +1992,47 @@ html { overflow-x: clip; }
 .realm-hero.deviation-state { --rim-a: rgba(255, 150, 140, 0.95); --rim-b: rgba(224, 82, 82, 0.4); --rim-c: rgba(255, 200, 190, 0.2); }
 .card::before { display: none; }
 
+/* ===== Icons (replace emoji everywhere) ===== */
+.ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn .ic { margin-right: 0.2em; }
+.btn-close .ic { width: 1em; height: 1em; margin: 0; }
+.deviation-icon .ic { width: 1.7em; height: 1.7em; }
+.streak-flame .ic { width: 1.7em; height: 1.7em; stroke: #ffb15a; fill: rgba(255, 140, 60, 0.18); }
+.draw-icon .ic { width: 58px; height: 58px; stroke: var(--gold-bright); filter: drop-shadow(0 0 10px var(--gold-main)); }
+.draw-star .ic { width: 84px; height: 84px; stroke: var(--gold-bright); filter: drop-shadow(0 0 16px var(--gold-main)); }
+.quest-mark .ic { width: 1.15em; height: 1.15em; }
+.exam-del .ic { width: 0.9em; height: 0.9em; margin: 0; }
+.bt-arrow .ic { width: 1.4em; height: 1.4em; }
+.substage-badge .ic, .lock-badge .ic, .quest-reward .ic, .streak-today .ic { width: 1em; height: 1em; margin-right: 0.15em; }
+.toast { display: flex; align-items: flex-start; gap: 10px; }
+.toast .ic { margin-top: 2px; stroke: var(--gold-bright); width: 1.2em; height: 1.2em; }
+.toast.toast-jade .ic { stroke: var(--jade); }
+.toast.toast-danger .ic { stroke: var(--cinnabar); }
+
+/* ===== Fewer boxes: sections inside shared cards ===== */
+.panel-cultivate .subsection + .subsection,
+.panel-realms .subsection,
+.panel-today .subsection { margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(241, 195, 176, 0.16); }
+.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h3 { margin: 0; flex: 1; font-family: var(--font-display); font-size: 1.02rem; color: var(--gold-bright); }
+.fold .fold-chev { width: 1.3em; height: 1.3em; transition: transform 0.2s ease; color: var(--rose-gold); }
+.fold[open] .fold-chev { transform: rotate(180deg); }
+.fold[open] > summary { margin-bottom: 14px; }
+.exam-intro { margin: 0 0 12px; line-height: 1.45; }
+
+/* ===== Translucent boxes: the realm's effects show through a little ===== */
+.card { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.card:not(.realm-hero) {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.01) 45%), color-mix(in srgb, var(--bg-ink-card) 68%, transparent);
+}
+.realm-hero {
+  background: radial-gradient(circle at 12% 50%, color-mix(in srgb, var(--gold-main) 12%, transparent), transparent 45%), linear-gradient(135deg, rgba(16, 18, 26, 0.68), rgba(10, 11, 16, 0.62));
+}
+.realm-hero.deviation-state {
+  background: radial-gradient(circle at 12% 50%, rgba(224, 82, 82, 0.14), transparent 45%), linear-gradient(135deg, rgba(26, 14, 17, 0.72), rgba(11, 11, 16, 0.64));
+}
+
 </style>
 
 <style>
@@ -2001,7 +2042,8 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 </style>
 </head>
 <body>
-  <div class="ink-backdrop" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.5v13l11-6.5z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="2.6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2" fill="currentColor" stroke="none"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/></symbol><symbol id="i-reroll" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5v4h-4"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 10v4l2.5 1.5M9.5 3.5h5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13l5-5 5 5M5 4h14"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9.5 5V3.8h5V5M9 11h6M9 15h6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7M10 11v5M14 11v5"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.9 6.6L20.5 12l-6.6 1.9L12 20.5l-1.9-6.6L3.5 12l6.6-1.9z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.6c0 4.4-3 7.8-7 9.6-4-1.8-7-5.2-7-9.6V5.8z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3M12 13v4M8.5 20h7M10 17h4"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><rect x="4.5" y="6" width="10" height="14" rx="2" transform="rotate(-8 9.5 13)"/><rect x="9.5" y="4" width="10" height="14" rx="2" transform="rotate(8 14.5 11)"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.2"/><path d="M8.6 3.5L12 9.3l3.4-5.8M12 12v5"/></symbol><symbol id="i-scroll" viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8.5A2.5 2.5 0 0 1 6 17.5V5.5A1.5 1.5 0 0 1 7.5 4"/><path d="M9.5 9h6M9.5 13h6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.6-1.6"/></symbol><symbol id="i-swords" viewBox="0 0 24 24"><path d="M4.5 19.5L15 9M13 5.5l5.5-1-1 5.5M19.5 19.5L9 9M11 5.5l-5.5-1 1 5.5"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c4 0 6.5-2.7 6.5-6.2 0-3.4-2.4-5-3.6-7.3-.5 1.8-1.6 2.7-2.6 3C13 8 12.6 5 10.3 3 10.5 7 6.5 9.2 6.5 14.8 6.5 18.3 8.4 21 12 21z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17.3v.2" stroke-width="2.2"/></symbol><symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 4l6 8-6 8-6-8z"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></symbol></defs></svg>
+    <div class="ink-backdrop" aria-hidden="true">
     <div class="ink-wash ink-wash-1"></div>
     <div class="ink-wash ink-wash-2"></div>
     <div class="gold-grain"></div>
@@ -2011,7 +2053,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
   <!-- Qi Deviation Warning Banner (Hidden unless Qi Deviation active) -->
   <div id="qi-deviation-banner" class="deviation-banner hidden" role="alert">
     <div class="deviation-banner-inner">
-      <div class="deviation-icon" aria-hidden="true">⚠</div>
+      <div class="deviation-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></div>
       <div class="deviation-copy">
         <strong>QI DEVIATION DETECTED (走火入魔)</strong>
         <span id="qi-deviation-reason">You missed a day of cultivation. Your meridians are unstable (−25% Qi efficiency) and your streak was broken.</span>
@@ -2019,9 +2061,6 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
       <div class="deviation-actions">
         <button id="btn-purify-quick" class="btn btn-cinnabar btn-sm" type="button">
           Purify via Study Session
-        </button>
-        <button id="btn-stabilize-meditation" class="btn btn-ghost-gold btn-sm" type="button">
-          Stabilize Meridians
         </button>
       </div>
     </div>
@@ -2066,7 +2105,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
             <div id="active-emblem-fallback" class="emblem-fallback hidden" aria-hidden="true"></div>
           </div>
           <div class="realm-rank-pill" id="realm-hanzi-pill">炼体境 · Tier I</div>
-          <button id="btn-share-card" class="btn btn-ghost-gold btn-xs share-card-btn" type="button">📸 Share Card</button>
+          <button id="btn-share-card" class="btn btn-ghost-gold btn-xs share-card-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg> Share Card</button>
         </div>
 
         <!-- Middle: Realm Title, Sub-stage, Animated Qi Bar -->
@@ -2078,7 +2117,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
               <div class="substage-row">
                 <span id="title-badge" class="substage-badge title-badge hidden"></span>
                 <span id="substage-badge" class="substage-badge">Early Stage · Layer 1</span>
-                <span id="realm-lock-badge" class="lock-badge hidden">🔒 Breakthrough Challenge Locked</span>
+                <span id="realm-lock-badge" class="lock-badge hidden"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Breakthrough Challenge Locked</span>
               </div>
             </div>
             <div class="qi-readout-box">
@@ -2127,7 +2166,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
               <span id="breakthrough-cta-summary">Complete the Breakthrough Challenge to ascend to the next realm.</span>
             </div>
             <button id="btn-open-breakthrough" class="btn btn-gold-glow" type="button">
-              ⚔ Enter Breakthrough Trial
+              <svg class="ic" aria-hidden="true"><use href="#i-swords"/></svg> Enter Breakthrough Trial
             </button>
           </div>
         </div>
@@ -2139,7 +2178,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
             <span id="streak-status-dot" class="status-dot healthy" title="Meridian Status"></span>
           </div>
           <div class="streak-flame-row">
-            <div class="streak-flame" id="streak-flame" aria-hidden="true">🔥</div>
+            <div class="streak-flame" id="streak-flame" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg></div>
             <div>
               <div class="streak-count mono"><span id="streak-days">0</span> <small>Days</small></div>
               <div id="streak-today-status" class="streak-today">Not cultivated today</div>
@@ -2173,7 +2212,8 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
       <!-- Left Column: Study Session Timer & Manual Log -->
       <div class="col-left">
         <!-- Cultivation Technique Selector (Subject + Difficulty) -->
-        <section class="card panel-technique" aria-label="Cultivation Session Configuration">
+        <section class="card panel-cultivate" aria-label="Cultivation">
+          <div class="subsection panel-technique">
           <div class="card-header">
             <h3>1. Choose Art &amp; Intensity</h3>
             <span class="card-tag">15 Base Qi / hr</span>
@@ -2216,10 +2256,8 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
             <strong id="effective-rate-preview" class="mono gold-text">10.0 Qi / min</strong>
             <span class="rate-breakdown mono" id="effective-rate-formula">(10 × 1× diff × 1.00× streak)</span>
           </div>
-        </section>
-
-        <!-- Study Session Timer Card -->
-        <section class="card panel-timer" aria-label="Meditative Study Timer">
+        </div>
+          <div class="subsection panel-timer">
           <div class="card-header">
             <h3>2. Seclusion Timer</h3>
             <div class="mode-switch" role="tablist" aria-label="Timer Mode">
@@ -2254,10 +2292,10 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
           </div>
 
           <div class="timer-controls">
-            <button id="btn-timer-start" class="btn btn-gold" type="button">▶ Begin Session</button>
-            <button id="btn-timer-pause" class="btn btn-ghost-gold hidden" type="button">⏸ Pause</button>
-            <button id="btn-timer-finish" class="btn btn-jade hidden" type="button">■ End &amp; Record</button>
-            <button id="btn-timer-reset" class="btn btn-ghost-muted" type="button">↺ Reset</button>
+            <button id="btn-timer-start" class="btn btn-gold" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Begin Session</button>
+            <button id="btn-timer-pause" class="btn btn-ghost-gold hidden" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg> Pause</button>
+            <button id="btn-timer-finish" class="btn btn-jade hidden" type="button"><svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg> End &amp; Record</button>
+            <button id="btn-timer-reset" class="btn btn-ghost-muted" type="button"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg> Reset</button>
           </div>
 
           <div class="ambience-row">
@@ -2271,16 +2309,11 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
               <option value="electronic">Soft electronic</option>
             </select>
             <input id="range-ambience" type="range" min="0" max="100" step="1" aria-label="Focus sound volume" />
-            <button id="btn-ambience-test" class="btn btn-ghost-muted btn-xs" type="button">▶ Preview</button>
+            <button id="btn-ambience-test" class="btn btn-ghost-muted btn-xs" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Preview</button>
           </div>
-        </section>
-
-        <!-- Manual Log Card -->
-        <section class="card panel-manual" aria-label="Manual Cultivation Log">
-          <div class="card-header">
-            <h3>3. Manual Study Log</h3>
-            <span class="card-tag">Offline Practice</span>
-          </div>
+        </div>
+          <details class="fold subsection panel-manual">
+            <summary><h3>3. Manual Study Log</h3><span class="card-tag">Offline Practice</span><svg class="ic fold-chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
           <form id="manual-log-form" class="manual-form">
             <div class="form-grid-3">
               <div class="field">
@@ -2297,88 +2330,56 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
               </div>
             </div>
             <button id="btn-manual-submit" class="btn btn-gold btn-full" type="submit">
-              ✦ Record Practice &amp; Refine Qi
+              <svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg> Record Practice &amp; Refine Qi
             </button>
           </form>
+        
+          </details>
         </section>
 
-        <!-- Exam Results Card -->
-        <section class="card panel-exams" aria-label="Exam Results">
-          <div class="card-header">
-            <h3>4. Exam Results</h3>
-            <span class="card-tag">Lucky draw at 70%+</span>
-          </div>
-          <form id="exam-form" class="manual-form">
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="exam-subject">Subject</label>
-                <select id="exam-subject" class="input-dark"></select>
-              </div>
-              <div class="field">
-                <label for="exam-date">Date</label>
-                <input id="exam-date" class="input-dark mono" type="date" required />
-              </div>
-            </div>
-            <div class="form-grid-3">
-              <div class="field">
-                <label for="exam-score">Your Mark</label>
-                <input id="exam-score" class="input-dark mono" type="number" min="0" step="any" inputmode="decimal" placeholder="18" required />
-              </div>
-              <div class="field">
-                <label for="exam-outof">Out Of</label>
-                <input id="exam-outof" class="input-dark mono" type="number" min="1" step="any" inputmode="decimal" value="100" required />
-              </div>
-              <div class="field">
-                <span class="label">Percentage</span>
-                <div id="exam-percent" class="manual-qi-box mono">—</div>
-              </div>
-            </div>
-            <button id="btn-exam-submit" class="btn btn-gold btn-full" type="submit">✦ Record Exam Result</button>
-          </form>
-          <div id="exam-summary" class="exam-summary"></div>
-          <ul id="exam-list" class="exam-list"></ul>
-        </section>
+        <!-- Study Session Timer Card -->
+        
 
+        <!-- Manual Log Card -->
       </div>
 
       <!-- Right Column: Realm Emblem Gallery, Breakthrough Status, Chronicle -->
       <div class="col-right">
         <!-- All 5 Realms Emblem Codex -->
         <section class="card panel-realms" aria-label="Five Major Realms">
+          <div class="subsection-first">
           <div class="card-header">
             <h3>Path of Ascension · Seven Realms</h3>
             <span class="card-tag" id="realm-progress-summary">Realm 1 of 7</span>
           </div>
           <div id="realms-codex-list" class="realms-codex"></div>
-        </section>
-
-        <!-- Breakthrough Challenge Card (Always visible summary, interactive when locked or inspectable) -->
-        <section class="card panel-breakthrough-preview" aria-label="Next Breakthrough Trial">
+        </div>
+          <div class="subsection panel-breakthrough-preview">
           <div class="card-header">
             <h3>Breakthrough Tribulation</h3>
             <span id="breakthrough-card-badge" class="card-tag">Locked until 100%</span>
           </div>
           <div id="breakthrough-inline-body" class="breakthrough-inline"></div>
+        </div>
         </section>
 
-        <!-- Daily Quests -->
-        <section class="card panel-quests" aria-label="Daily Quests">
+        <!-- Breakthrough Challenge Card (Always visible summary, interactive when locked or inspectable) -->
+        <section class="card panel-today" aria-label="Today and this week">
+          <div class="subsection-first panel-quests">
           <div class="card-header">
             <h3>Daily Quests</h3>
             <span class="card-tag" id="quest-progress">0/3</span>
           </div>
           <ul id="quest-list" class="quest-list"></ul>
           <div class="quest-foot">
-            <button id="btn-quest-reroll" class="btn btn-ghost-muted btn-xs" type="button">↻ Re-roll today’s quests</button>
+            <button id="btn-quest-reroll" class="btn btn-ghost-muted btn-xs" type="button"><svg class="ic" aria-hidden="true"><use href="#i-reroll"/></svg> Re-roll today’s quests</button>
             <span class="muted-text">Self-reported. Your discipline is the only judge.</span>
           </div>
-        </section>
-
-        <!-- Weekly Goal -->
-        <section class="card panel-goal" aria-label="Weekly Goal">
+        </div>
+          <div class="subsection panel-goal">
           <div class="card-header">
             <h3>Weekly Goal</h3>
-            <button id="btn-goal-charts" class="btn btn-ghost-gold btn-xs" type="button">View charts →</button>
+            <button id="btn-goal-charts" class="btn btn-ghost-gold btn-xs" type="button">View charts <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
           <div class="goal-box">
             <div class="goal-top">
@@ -2396,8 +2397,8 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
             <div id="goal-note" class="goal-note"></div>
           </div>
 
+        </div>
         </section>
-
       </div>
     </main>
   </div>
@@ -2410,12 +2411,12 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
           <div class="eyebrow gold-text">Realm Ascension Tribulation</div>
           <h2 id="bt-modal-title">Breakthrough Challenge</h2>
         </div>
-        <button id="btn-close-bt-modal" class="btn-close" type="button" aria-label="Close modal">✕</button>
+        <button id="btn-close-bt-modal" class="btn-close" type="button" aria-label="Close modal"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="modal-body">
         <div class="bt-transition-banner">
           <span id="bt-from-realm" class="bt-realm-pill">Body Tempering</span>
-          <span class="bt-arrow">⟶</span>
+          <span class="bt-arrow"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
           <span id="bt-to-realm" class="bt-realm-pill gold">Qi Condensation</span>
         </div>
 
@@ -2437,14 +2438,14 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
         <div class="bt-quick-timer-row">
           <span id="bt-boss-requirement-hint"></span>
           <button id="btn-launch-trial-timer" class="btn btn-ghost-gold btn-sm" type="button">
-            ⏱ Load Trial Into Timer
+            <svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg> Load Trial Into Timer
           </button>
         </div>
       </div>
       <div class="modal-footer">
         <button id="btn-cancel-bt" class="btn btn-ghost-muted" type="button">Return to Training</button>
         <button id="btn-confirm-breakthrough" class="btn btn-gold-glow" type="button" disabled>
-          ⚡ Shatter Bottleneck &amp; Ascend
+          <svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg> Shatter Bottleneck &amp; Ascend
         </button>
       </div>
     </div>
@@ -2455,7 +2456,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="subjects-modal-title">Martial Arts &amp; Subjects</h2>
-        <button id="btn-close-subjects" class="btn-close" type="button" aria-label="Close modal">✕</button>
+        <button id="btn-close-subjects" class="btn-close" type="button" aria-label="Close modal"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="modal-body">
         <form id="add-subject-form" class="add-subject-row">
@@ -2472,19 +2473,29 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="settings-modal-title">Sect Settings &amp; Meridian Tools</h2>
-        <button id="btn-close-settings" class="btn-close" type="button" aria-label="Close modal">✕</button>
+        <button id="btn-close-settings" class="btn-close" type="button" aria-label="Close modal"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="modal-body settings-body">
+        <div class="settings-section">
+          <h4>Background Effects</h4>
+          <p class="muted-text" id="effects-hint">Sparks, mist, rain and stars behind the page.</p>
+          <select id="select-effects" class="input-dark" aria-label="Background effects">
+            <option value="auto">Auto (follow my phone’s Reduce Motion setting)</option>
+            <option value="on">Always on</option>
+            <option value="off">Off</option>
+          </select>
+        </div>
+
         <div class="settings-section">
           <h4>Scroll Backup</h4>
           <p class="muted-text">Progress is saved on this device. Copy or export a backup to keep it safe or move it to another device. Importing replaces current progress.</p>
           <input id="input-import-file" type="file" accept="application/json,.json" hidden />
           <div class="sim-btn-grid">
-            <button id="btn-export-data" class="btn btn-ghost-gold btn-sm" type="button">↓ Export JSON Scroll</button>
-            <button id="btn-copy-backup" class="btn btn-ghost-gold btn-sm" type="button">⧉ Copy Backup</button>
-            <button id="btn-import-file" class="btn btn-ghost-gold btn-sm" type="button">↑ Import File</button>
-            <button id="btn-paste-backup" class="btn btn-ghost-gold btn-sm" type="button">⌗ Paste Backup</button>
-            <button id="btn-reset-all" class="btn btn-ghost-muted btn-sm" type="button">🗑 Reset All Progress</button>
+            <button id="btn-export-data" class="btn btn-ghost-gold btn-sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Export JSON Scroll</button>
+            <button id="btn-copy-backup" class="btn btn-ghost-gold btn-sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Copy Backup</button>
+            <button id="btn-import-file" class="btn btn-ghost-gold btn-sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> Import File</button>
+            <button id="btn-paste-backup" class="btn btn-ghost-gold btn-sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg> Paste Backup</button>
+            <button id="btn-reset-all" class="btn btn-ghost-muted btn-sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Reset All Progress</button>
           </div>
         </div>
       </div>
@@ -2496,12 +2507,13 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
     <div class="modal-card records-card">
       <div class="modal-header">
         <h2 id="records-modal-title">Records</h2>
-        <button id="btn-close-records" class="btn-close" type="button" aria-label="Close records">✕</button>
+        <button id="btn-close-records" class="btn-close" type="button" aria-label="Close records"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="records-tabs">
         <div class="mode-switch" role="tablist" aria-label="Records sections">
           <button id="tab-records-charts" class="mode-tab active" type="button" role="tab" aria-selected="true" data-records-tab="charts">Charts</button>
           <button id="tab-records-history" class="mode-tab" type="button" role="tab" aria-selected="false" data-records-tab="history">History</button>
+          <button id="tab-records-exams" class="mode-tab" type="button" role="tab" aria-selected="false" data-records-tab="exams">Exams</button>
         </div>
       </div>
       <div class="modal-body records-body">
@@ -2551,6 +2563,39 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
           </div>
           <ul id="session-log-list" class="log-list"></ul>
         </div>
+
+        <div id="records-pane-exams" class="records-pane hidden" role="tabpanel" aria-labelledby="tab-records-exams">
+          <p class="muted-text exam-intro">Record a mark and it becomes a percentage. Any result is saved, and 70% or more earns a lucky draw (once a day, for results entered that day).</p>
+          <form id="exam-form" class="manual-form">
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="exam-subject">Subject</label>
+                <select id="exam-subject" class="input-dark"></select>
+              </div>
+              <div class="field">
+                <label for="exam-date">Date</label>
+                <input id="exam-date" class="input-dark mono" type="date" required />
+              </div>
+            </div>
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="exam-score">Your Mark</label>
+                <input id="exam-score" class="input-dark mono" type="number" min="0" step="any" inputmode="decimal" placeholder="18" required />
+              </div>
+              <div class="field">
+                <label for="exam-outof">Out Of</label>
+                <input id="exam-outof" class="input-dark mono" type="number" min="1" step="any" inputmode="decimal" value="100" required />
+              </div>
+              <div class="field">
+                <span class="label">Percentage</span>
+                <div id="exam-percent" class="manual-qi-box mono">—</div>
+              </div>
+            </div>
+            <button id="btn-exam-submit" class="btn btn-gold btn-full" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg> Record Exam Result</button>
+          </form>
+          <div id="exam-summary" class="exam-summary"></div>
+          <ul id="exam-list" class="exam-list"></ul>
+        </div>
       </div>
     </div>
   </div>
@@ -2560,7 +2605,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
     <div class="modal-card card-modal">
       <div class="modal-header">
         <h2 id="card-modal-title">Your Realm Card</h2>
-        <button id="btn-close-card" class="btn-close" type="button" aria-label="Close realm card">✕</button>
+        <button id="btn-close-card" class="btn-close" type="button" aria-label="Close realm card"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="modal-body">
         <canvas id="realm-card-canvas" width="1080" height="1350" aria-label="Preview of your realm card"></canvas>
@@ -2579,7 +2624,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
   <!-- Lucky Draw Modal -->
   <div id="modal-draw" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="draw-title">
     <div class="draw-wrap">
-      <button id="btn-close-draw" class="btn-close draw-close" type="button" aria-label="Close lucky draw">✕</button>
+      <button id="btn-close-draw" class="btn-close draw-close" type="button" aria-label="Close lucky draw"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
       <div id="draw-source" class="eyebrow gold-text">Lucky Draw</div>
       <h2 id="draw-title">A fortune awaits</h2>
       <div id="draw-stage" class="draw-stage">
@@ -2587,7 +2632,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
         <div id="draw-sparks" class="draw-sparks" aria-hidden="true"></div>
         <div id="draw-card" class="draw-card" tabindex="0" role="button" aria-label="Reveal your prize">
           <div class="draw-card-inner">
-            <div class="draw-face draw-front"><span class="draw-star">✦</span><small>Tap to reveal</small></div>
+            <div class="draw-face draw-front"><span class="draw-star"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></span><small>Tap to reveal</small></div>
             <div class="draw-face draw-back">
               <div id="draw-icon" class="draw-icon"></div>
               <div id="draw-rarity" class="draw-rarity"></div>
@@ -2612,7 +2657,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
       <h2 id="ascension-title">Qi Condensation</h2>
       <p id="ascension-subtitle">Your meridians widen and spiritual energy surges freely.</p>
       <button id="btn-dismiss-ascension" class="btn btn-gold-glow" type="button">Continue Cultivation</button>
-      <button id="btn-share-ascension" class="btn btn-ghost-gold ascension-share" type="button">📸 Share Realm Card</button>
+      <button id="btn-share-ascension" class="btn btn-ghost-gold ascension-share" type="button"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg> Share Realm Card</button>
     </div>
   </div>
 
@@ -2827,6 +2872,7 @@ window.REALM_EMBLEMS = {
     'G. Chemistry'
   ];
 
+  const svgIcon = (name, cls = '') => `<svg class="ic${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const ICON_BELL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
   const ICON_BELL_OFF = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M4 4l16 16"/></svg>';
 
@@ -2897,6 +2943,7 @@ window.REALM_EMBLEMS = {
       restDays: [],
       doubleQiNext: false,
       qiRemainder: 0,
+      effects: 'auto',
       activeTimer: null,
       cultivatorName: '',
       ambience: { mode: 'off', volume: 50 },
@@ -2932,6 +2979,7 @@ window.REALM_EMBLEMS = {
       merged.doubleQiNext = merged.doubleQiNext === true;
       merged.qiRemainder = Math.max(0, Math.min(1, Number(merged.qiRemainder) || 0));
       if (!merged.activeTimer || typeof merged.activeTimer !== 'object') merged.activeTimer = null;
+      if (!['auto', 'on', 'off'].includes(merged.effects)) merged.effects = 'auto';
       merged.cultivatorName = typeof merged.cultivatorName === 'string' ? merged.cultivatorName.slice(0, 24) : '';
       if (!merged.ambience || typeof merged.ambience !== 'object') merged.ambience = { mode: 'off', volume: 50 };
       if (!['off', 'auto', 'rain', 'brown', 'fire', 'electronic'].includes(merged.ambience.mode)) merged.ambience.mode = 'off';
@@ -2990,7 +3038,7 @@ window.REALM_EMBLEMS = {
         state.restDays = state.restDays.slice(-120);
         state.restTokens -= missed;
         saveState();
-        showToast(`🛡 ${missed} rest-day token${missed > 1 ? 's' : ''} used. Your ${state.streak}-day streak is protected.`, 'jade');
+        showToast(`${missed} rest-day token${missed > 1 ? 's' : ''} used. Your ${state.streak}-day streak is protected.`, 'jade', 'shield');
         return;
       }
       if (state.streak > 0 || !state.qiDeviation) {
@@ -3075,7 +3123,6 @@ window.REALM_EMBLEMS = {
     deviationBanner: document.getElementById('qi-deviation-banner'),
     deviationReason: document.getElementById('qi-deviation-reason'),
     btnPurifyQuick: document.getElementById('btn-purify-quick'),
-    btnStabilizeMeditation: document.getElementById('btn-stabilize-meditation'),
 
     headerTotalQi: document.getElementById('header-total-qi'),
     btnSoundToggle: document.getElementById('btn-sound-toggle'),
@@ -3186,10 +3233,11 @@ window.REALM_EMBLEMS = {
   };
 
   /* -------------------- Toast Helper -------------------- */
-  function showToast(message, variant = 'gold') {
+  function showToast(message, variant = 'gold', iconName) {
     const div = document.createElement('div');
     div.className = `toast ${variant === 'danger' ? 'toast-danger' : variant === 'jade' ? 'toast-jade' : ''}`;
-    div.textContent = message;
+    const name = iconName || (variant === 'danger' ? 'alert' : variant === 'jade' ? 'check' : 'sparkle');
+    div.innerHTML = `${svgIcon(name)}<span>${escapeHtml(message)}</span>`;
     el.toastContainer.appendChild(div);
     setTimeout(() => {
       div.style.opacity = '0';
@@ -3302,11 +3350,11 @@ window.REALM_EMBLEMS = {
 
     const nowLocked = isRealmLockedAt100();
     if (!wasLocked && nowLocked) {
-      showToast(`⚡ ${currentRealm.name} reached 100%! Breakthrough Challenge unlocked.`, 'gold');
+      showToast(`${currentRealm.name} reached 100%! Breakthrough Challenge unlocked.`, 'gold', 'bolt');
     } else if (streakUpdated) {
-      showToast(`✦ Absorbed +${qiEarned.toLocaleString()} Qi · ${state.streak}-day streak active!`, 'gold');
+      showToast(`Absorbed +${qiEarned.toLocaleString()} Qi · ${state.streak}-day streak active!`, 'gold');
     } else {
-      showToast(`✦ Absorbed +${qiEarned.toLocaleString()} Qi into Dantian.`, 'gold');
+      showToast(`Absorbed +${qiEarned.toLocaleString()} Qi into Dantian.`, 'gold');
     }
     checkWeeklyGoalBonus(studyDate);
     checkTenHourDraw(studyDate);
@@ -3382,7 +3430,7 @@ window.REALM_EMBLEMS = {
     // Status label & button visibility
     if (timer.status === 'idle') {
       el.timerStatusLabel.textContent = timer.mode === 'countdown' ? 'Ready to Meditate' : 'Free Flow Ready';
-      el.btnTimerStart.textContent = '▶ Begin Session';
+      el.btnTimerStart.innerHTML = `${svgIcon('play')} Begin Session`;
       el.btnTimerStart.classList.remove('hidden');
       el.btnTimerPause.classList.add('hidden');
       el.btnTimerFinish.classList.add('hidden');
@@ -3393,7 +3441,7 @@ window.REALM_EMBLEMS = {
       el.btnTimerFinish.classList.remove('hidden');
     } else if (timer.status === 'paused') {
       el.timerStatusLabel.textContent = 'Seclusion Paused';
-      el.btnTimerStart.textContent = '▶ Resume';
+      el.btnTimerStart.innerHTML = `${svgIcon('play')} Resume`;
       el.btnTimerStart.classList.remove('hidden');
       el.btnTimerPause.classList.add('hidden');
       el.btnTimerFinish.classList.remove('hidden');
@@ -3737,19 +3785,27 @@ window.REALM_EMBLEMS = {
       requestAnimationFrame(frame);
     }
 
-    function start() { if (running || reduce.matches) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+    const allowed = () => state.effects === 'on' || (state.effects !== 'off' && !reduce.matches);
+    function start() { if (running || !allowed()) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
 
     window.addEventListener('resize', () => { resize(); if (mode) fill(mode); });
     resize();
 
     return {
+      // Re-checks the setting (used when it changes in Sect Settings)
+      refresh() {
+        if (!mode) return;
+        if (!allowed()) { running = false; ctx.clearRect(0, 0, W, H); return; }
+        fill(mode); canvas.classList.remove('fx-out'); start();
+      },
+      reduceMotionOn() { return reduce.matches; },
       setMode(realmId) {
         if (realmId === mode) return;
         const first = mode === null;
         clearTimeout(swapTimer);
         const apply = () => {
           mode = realmId; fill(realmId);
-          if (reduce.matches) { running = false; ctx.clearRect(0, 0, W, H); return; }
+          if (!allowed()) { running = false; ctx.clearRect(0, 0, W, H); return; }
           start(); canvas.classList.remove('fx-out');
         };
         if (first) apply();
@@ -3847,8 +3903,8 @@ window.REALM_EMBLEMS = {
     // Streak details
     const today = getLocalDateStr();
     el.streakDays.textContent = String(state.streak);
-    el.streakTodayStatus.textContent =
-      (state.lastStudyDate === today ? '✓ Cultivated today' : 'Pending today’s session') + ' · ' + formatDateLabel(today, false);
+    el.streakTodayStatus.innerHTML =
+      (state.lastStudyDate === today ? `${svgIcon('check')} Cultivated today` : 'Pending today’s session') + ' · ' + formatDateLabel(today, false);
     el.streakTodayStatus.style.color = state.lastStudyDate === today ? 'var(--jade)' : 'var(--muted)';
     el.streakMultiplierVal.textContent = `${getStreakMultiplier().toFixed(2)}×`;
     el.streakNextTier.textContent = getNextStreakTierInfo();
@@ -3919,7 +3975,7 @@ window.REALM_EMBLEMS = {
       const item = document.createElement('div');
       item.className = `realm-codex-item ${statusClass}`;
 
-      const statusLabel = isCompleted ? 'Ascended ✓' : isCurrent ? 'Active Realm' : `Requires ${realm.targetQi.toLocaleString()} Qi`;
+      const statusLabel = isCompleted ? `Ascended ${svgIcon('check')}` : isCurrent ? 'Active Realm' : `Requires ${realm.targetQi.toLocaleString()} Qi`;
 
       item.innerHTML = `
         <div class="codex-emblem-wrap">
@@ -3950,7 +4006,7 @@ window.REALM_EMBLEMS = {
       return;
     }
 
-    el.breakthroughCardBadge.textContent = locked ? '🔓 Ready to Attempt' : 'Locked until 100%';
+    el.breakthroughCardBadge.innerHTML = locked ? `${svgIcon('unlock')} Ready to Attempt` : 'Locked until 100%';
     el.breakthroughCardBadge.style.color = locked ? 'var(--gold-bright)' : '';
     el.breakthroughCardBadge.style.borderColor = locked ? 'var(--border-gold-bright)' : '';
 
@@ -3962,7 +4018,7 @@ window.REALM_EMBLEMS = {
       <p class="bt-inline-desc">${realm.challenge.description}</p>
       <div>
         <button id="btn-inline-bt-action" class="btn ${locked ? 'btn-gold-glow' : 'btn-ghost-gold'} btn-sm" type="button">
-          ${locked ? '⚔ Open Breakthrough Challenge' : '👁 Inspect Challenge Requirements'}
+          ${locked ? `${svgIcon('swords')} Open Breakthrough Challenge` : `${svgIcon('eye')} Inspect Challenge Requirements`}
         </button>
       </div>
     `;
@@ -4070,7 +4126,7 @@ window.REALM_EMBLEMS = {
     queueDraw('weekly');
     saveState();
     renderAll();
-    showToast(`🏆 Weekly goal reached! +${bonus} bonus Qi (10% of your week) and a lucky draw.`, 'gold');
+    showToast(`Weekly goal reached! +${bonus} bonus Qi (10% of your week) and a lucky draw.`, 'gold', 'trophy');
   }
 
   function buildChartSvg(bars, goalMins) {
@@ -4228,11 +4284,11 @@ window.REALM_EMBLEMS = {
   /* -------------------- Rest Tokens, Lucky Draws, Daily Quests, Exams -------------------- */
   function earnRestToken() {
     if (state.restTokens >= REST_TOKEN_MAX) {
-      showToast(`🛡 ${state.streak}-day streak! Your rest-token vault is already full (${REST_TOKEN_MAX}).`, 'jade');
+      showToast(`${state.streak}-day streak! Your rest-token vault is already full (${REST_TOKEN_MAX}).`, 'jade', 'shield');
       return;
     }
     state.restTokens += 1;
-    showToast(`🛡 ${state.streak}-day streak! You earned a rest-day token.`, 'jade');
+    showToast(`${state.streak}-day streak! You earned a rest-day token.`, 'jade', 'shield');
   }
 
   // Bonus Qi that behaves like study Qi when it fills a realm bar
@@ -4240,7 +4296,7 @@ window.REALM_EMBLEMS = {
     const wasLocked = isRealmLockedAt100();
     addQi(amount);
     if (!wasLocked && isRealmLockedAt100()) {
-      showToast(`⚡ ${REALMS[state.realmIndex].name} reached 100%! Breakthrough Challenge unlocked.`, 'gold');
+      showToast(`${REALMS[state.realmIndex].name} reached 100%! Breakthrough Challenge unlocked.`, 'gold', 'bolt');
     }
   }
 
@@ -4265,7 +4321,7 @@ window.REALM_EMBLEMS = {
     const mins = state.logs.filter((l) => l.date === dateStr).reduce((s, l) => s + (l.minutes || 0), 0);
     if (mins < 600) return;
     state.tenHourDraws[dateStr] = true;
-    showToast('🎴 10+ hours of cultivation in one day! A lucky draw awaits.', 'gold');
+    showToast('10+ hours of cultivation in one day! A lucky draw awaits.', 'gold', 'cards');
     queueDraw('tenhour');
   }
 
@@ -4285,19 +4341,19 @@ window.REALM_EMBLEMS = {
     if (kind in qiAmt) {
       const amt = qiAmt[kind];
       grantBonusQi(amt);
-      return { icon: '✦', rarity: kind === 'qiLarge' ? 'epic' : 'common', name: `+${amt.toLocaleString()} Qi`, desc: 'Spiritual energy floods your Dantian.' };
+      return { icon: 'sparkle', rarity: kind === 'qiLarge' ? 'epic' : 'common', name: `+${amt.toLocaleString()} Qi`, desc: 'Spiritual energy floods your Dantian.' };
     }
     if (kind === 'double') {
       state.doubleQiNext = true;
-      return { icon: '⚡', rarity: 'rare', name: 'Double Qi', desc: 'Your next study session earns 2× Qi for its first 60 minutes.' };
+      return { icon: 'bolt', rarity: 'rare', name: 'Double Qi', desc: 'Your next study session earns 2× Qi for its first 60 minutes.' };
     }
     if (kind === 'title') {
       const t = freeTitles[Math.floor(Math.random() * freeTitles.length)];
       state.titles.push(t); state.activeTitle = t;
-      return { icon: '🏅', rarity: 'epic', name: `Title: ${t}`, desc: 'A new title now shines beside your realm.' };
+      return { icon: 'medal', rarity: 'epic', name: `Title: ${t}`, desc: 'A new title now shines beside your realm.' };
     }
     state.restTokens += 1;
-    return { icon: '🛡', rarity: 'legendary', name: 'Rest-Day Token', desc: 'Protects your streak on one missed day.' };
+    return { icon: 'shield', rarity: 'legendary', name: 'Rest-Day Token', desc: 'Protects your streak on one missed day.' };
   }
 
   let currentDraw = null; // the draw being shown: { revealed: bool }
@@ -4334,7 +4390,7 @@ window.REALM_EMBLEMS = {
       state.drawHistory.unshift({ date: getLocalDateStr(), source: d.source, prize: prize.name });
       state.drawHistory = state.drawHistory.slice(0, 30);
       saveState();
-      document.getElementById('draw-icon').textContent = prize.icon;
+      document.getElementById('draw-icon').innerHTML = svgIcon(prize.icon);
       document.getElementById('draw-rarity').textContent = prize.rarity;
       document.getElementById('draw-prize').textContent = prize.name;
       document.getElementById('draw-desc').textContent = prize.desc;
@@ -4418,7 +4474,7 @@ window.REALM_EMBLEMS = {
     saveState();
     renderAll();
     const def = QUEST_POOL.find((q) => q.id === id);
-    showToast(`✔ Quest complete: ${def ? def.text : 'Quest'} · +${reward} Qi`, 'jade');
+    showToast(`Quest complete: ${def ? def.text : 'Quest'} · +${reward} Qi`, 'jade', 'check');
   }
 
   function syncAutoQuests() {
@@ -4451,7 +4507,7 @@ window.REALM_EMBLEMS = {
     document.getElementById('exam-score').value = '';
     document.getElementById('exam-percent').textContent = '—';
     const today = getLocalDateStr();
-    let msg = `📜 Recorded: ${subject} ${score}/${outOf} = ${percent}%.`;
+    let msg = `Recorded: ${subject} ${score}/${outOf} = ${percent}%.`;
     let drew = false;
     if (percent >= 70) {
       if (date !== today) msg += ' Lucky draws are only for results entered on the day.';
@@ -4460,7 +4516,7 @@ window.REALM_EMBLEMS = {
     }
     saveState();
     renderAll();
-    showToast(msg, 'gold');
+    showToast(msg, 'gold', 'scroll');
     if (drew) queueDraw('exam', percent);
   }
 
@@ -4478,7 +4534,7 @@ window.REALM_EMBLEMS = {
 
     // title badge
     const tb = document.getElementById('title-badge');
-    tb.textContent = state.activeTitle ? `✦ ${state.activeTitle}` : '';
+    tb.innerHTML = state.activeTitle ? `${svgIcon('sparkle')} ${escapeHtml(state.activeTitle)}` : '';
     tb.classList.toggle('hidden', !state.activeTitle);
 
     // draw button
@@ -4494,11 +4550,11 @@ window.REALM_EMBLEMS = {
       const def = QUEST_POOL.find((q) => q.id === item.id);
       if (!def) return '';
       const right = item.done
-        ? `<span class="quest-reward done">+${reward} Qi ✓</span>`
+        ? `<span class="quest-reward done">+${reward} Qi ${svgIcon('check')}</span>`
         : def.type === 'life'
           ? `<button class="btn btn-ghost-gold btn-xs" type="button" data-quest="${def.id}">Done · +${reward}</button>`
           : `<span class="quest-reward">+${reward} Qi</span>`;
-      return `<li class="quest${item.done ? ' done' : ''}"><span class="quest-mark">${item.done ? '✓' : '◇'}</span><div class="quest-text">${escapeHtml(def.text)}<small>${def.type === 'study' ? 'Checks itself when you study' : 'Tap when you have done it'}</small></div>${right}</li>`;
+      return `<li class="quest${item.done ? ' done' : ''}"><span class="quest-mark">${svgIcon(item.done ? 'check' : 'diamond')}</span><div class="quest-text">${escapeHtml(def.text)}<small>${def.type === 'study' ? 'Checks itself when you study' : 'Tap when you have done it'}</small></div>${right}</li>`;
     }).join('');
     const rr = document.getElementById('btn-quest-reroll');
     rr.disabled = state.quests.rerolls >= 1 || doneCount > 0;
@@ -4518,7 +4574,7 @@ window.REALM_EMBLEMS = {
       const best = Math.max(...exams.map((e) => e.percent));
       sumEl.innerHTML = `<strong>${exams.length}</strong> result${exams.length === 1 ? '' : 's'} · average <strong>${avg.toFixed(1)}%</strong> · best <strong>${best}%</strong>`;
     }
-    document.getElementById('exam-list').innerHTML = exams.slice(0, 6).map((e) => `<li><div class="exam-top"><strong>${escapeHtml(e.subject)}</strong><span class="mono">${e.score}/${e.outOf} · ${e.percent}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, e.percent)}%"></div></div><div class="exam-meta"><span class="mono">${formatDateLabel(e.date)}</span><button class="exam-del${armedExamId === e.id ? ' armed' : ''}" type="button" data-exam="${e.id}" aria-label="Delete this result">${armedExamId === e.id ? 'Delete?' : '✕'}</button></div></li>`).join('');
+    document.getElementById('exam-list').innerHTML = exams.slice(0, 6).map((e) => `<li><div class="exam-top"><strong>${escapeHtml(e.subject)}</strong><span class="mono">${e.score}/${e.outOf} · ${e.percent}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, e.percent)}%"></div></div><div class="exam-meta"><span class="mono">${formatDateLabel(e.date)}</span><button class="exam-del${armedExamId === e.id ? ' armed' : ''}" type="button" data-exam="${e.id}" aria-label="Delete this result">${armedExamId === e.id ? 'Delete?' : svgIcon('close')}</button></div></li>`).join('');
   }
 
   function initExtras() {
@@ -4855,7 +4911,7 @@ window.REALM_EMBLEMS = {
         if (want === 'off') { if (active) stopNow(); }
         else play(want);
         const btn = document.getElementById('btn-ambience-test');
-        if (btn) btn.textContent = previewOn ? '■ Stop' : '▶ Preview';
+        if (btn) btn.innerHTML = previewOn ? `${svgIcon('stop')} Stop` : `${svgIcon('play')} Preview`;
       },
       togglePreview() {
         if (resolveMode() === 'off' && !previewOn) { showToast('Choose a focus sound first.', 'gold'); return; }
@@ -4870,7 +4926,7 @@ window.REALM_EMBLEMS = {
 
   /* -------------------- Records popup (Charts / History) -------------------- */
   function showRecordsTab(tab) {
-    ['charts', 'history'].forEach((t) => {
+    ['charts', 'history', 'exams'].forEach((t) => {
       const on = t === tab;
       document.getElementById(`records-pane-${t}`).classList.toggle('hidden', !on);
       const b = document.getElementById(`tab-records-${t}`);
@@ -4889,6 +4945,19 @@ window.REALM_EMBLEMS = {
     document.getElementById('btn-goal-charts').addEventListener('click', () => openRecords('charts'));
     document.getElementById('btn-close-records').addEventListener('click', () => document.getElementById('modal-records').classList.add('hidden'));
     document.querySelectorAll('[data-records-tab]').forEach((b) => b.addEventListener('click', () => showRecordsTab(b.dataset.recordsTab)));
+  }
+
+  function initEffectsSetting() {
+    const sel = document.getElementById('select-effects');
+    const hint = document.getElementById('effects-hint');
+    const update = () => {
+      hint.textContent = state.effects === 'auto' && RealmFX.reduceMotionOn()
+        ? 'Your phone has Reduce Motion turned on, so the effects are paused. Choose “Always on” to see them.'
+        : 'Sparks, mist, rain and stars behind the page.';
+    };
+    sel.value = state.effects;
+    update();
+    sel.addEventListener('change', () => { state.effects = sel.value; saveState(); RealmFX.refresh(); update(); });
   }
 
   function initAmbience() {
@@ -4935,7 +5004,7 @@ window.REALM_EMBLEMS = {
 
     const reqDiffLabel = DIFFICULTIES[realm.challenge.requiredDifficulty].label;
     el.btBossReqHint.textContent = state.qualifyingTrialMetInRealm
-      ? `✓ Qualifying ${realm.challenge.requiredMinutes}m+ ${reqDiffLabel} session verified!`
+      ? `Qualifying ${realm.challenge.requiredMinutes}m+ ${reqDiffLabel} session verified!`
       : `Requires ${realm.challenge.requiredMinutes}m+ ${reqDiffLabel} session (or check off if completed offline).`;
 
     el.btChecklist.innerHTML = '';
@@ -4970,7 +5039,7 @@ window.REALM_EMBLEMS = {
       el.btnConfirmBreakthrough.textContent = 'Reach 100% Qi to Unlock';
     } else {
       el.btnConfirmBreakthrough.disabled = !(allChecked && reflectionLen >= 20);
-      el.btnConfirmBreakthrough.textContent = '⚡ Shatter Bottleneck & Ascend';
+      el.btnConfirmBreakthrough.innerHTML = `${svgIcon('bolt')} Shatter Bottleneck &amp; Ascend`;
     }
   }
 
@@ -5129,14 +5198,6 @@ window.REALM_EMBLEMS = {
       showToast('15m Purification Session started! Complete or finish it to cleanse meridians.', 'jade');
     });
 
-    el.btnStabilizeMeditation.addEventListener('click', () => {
-      state.qiDeviation = false;
-      state.deviationReason = '';
-      saveState();
-      renderAll();
-      showToast('Meridians stabilized through breathwork. Log a session today to start a new streak!', 'jade');
-    });
-
     // Breakthrough modal
     el.btnOpenBreakthrough.addEventListener('click', openBreakthroughModal);
     el.btnCloseBtModal.addEventListener('click', () => el.modalBreakthrough.classList.add('hidden'));
@@ -5202,23 +5263,23 @@ window.REALM_EMBLEMS = {
 
     // Destructive buttons need a second tap within 4 seconds, to prevent accidental wipes
     function armConfirm(btn, armedLabel, action) {
-      const original = btn.textContent;
+      const original = btn.innerHTML;
       let timer = null;
       btn.addEventListener('click', () => {
         if (btn.dataset.armed === '1') {
           clearTimeout(timer);
           btn.dataset.armed = '';
-          btn.textContent = original;
+          btn.innerHTML = original;
           action();
           return;
         }
         btn.dataset.armed = '1';
-        btn.textContent = armedLabel;
-        timer = setTimeout(() => { btn.dataset.armed = ''; btn.textContent = original; }, 4000);
+        btn.innerHTML = armedLabel;
+        timer = setTimeout(() => { btn.dataset.armed = ''; btn.innerHTML = original; }, 4000);
       });
     }
 
-    armConfirm(el.btnResetAll, '⚠ Tap again to erase everything', () => {
+    armConfirm(el.btnResetAll, `${svgIcon('alert')} Tap again to erase everything`, () => {
       state = createDefaultState();
       saveState();
       resetTimer();
@@ -5245,7 +5306,7 @@ window.REALM_EMBLEMS = {
     }
 
     const importFileInput = document.getElementById('input-import-file');
-    armConfirm(document.getElementById('btn-import-file'), '⚠ Tap again to replace progress', () => importFileInput.click());
+    armConfirm(document.getElementById('btn-import-file'), `${svgIcon('alert')} Tap again to replace progress`, () => importFileInput.click());
     importFileInput.addEventListener('change', () => {
       const f = importFileInput.files && importFileInput.files[0];
       if (!f) return;
@@ -5272,7 +5333,7 @@ window.REALM_EMBLEMS = {
       }
     });
 
-    armConfirm(document.getElementById('btn-paste-backup'), '⚠ Tap again to replace progress', async () => {
+    armConfirm(document.getElementById('btn-paste-backup'), `${svgIcon('alert')} Tap again to replace progress`, async () => {
       try {
         const text = await navigator.clipboard.readText();
         importFromText(text);
@@ -5323,6 +5384,7 @@ window.REALM_EMBLEMS = {
     window.addEventListener('pageshow', () => tickTimer(true));
     initRealmCard();
     initRecords();
+    initEffectsSetting();
     initAmbience();
     ensureTodayQuests();
     syncAutoQuests();
