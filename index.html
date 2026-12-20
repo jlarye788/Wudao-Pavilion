@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E道%3C/text%3E%3C/svg%3E" />
   <meta name="theme-color" content="#07080c" />
   <style>
@@ -2033,6 +2033,124 @@ html { overflow-x: clip; }
   background: radial-gradient(circle at 12% 50%, rgba(224, 82, 82, 0.14), transparent 45%), linear-gradient(135deg, rgba(26, 14, 17, 0.72), rgba(11, 11, 16, 0.64));
 }
 
+/* ===== Classic stopwatch (Stopwatch mode) ===== */
+.sw-face { display: none; width: min(250px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55)); }
+.timer-ring-wrap.stopwatch-mode { width: auto; height: auto; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.timer-ring-wrap.stopwatch-mode .timer-ring { display: none; }
+.timer-ring-wrap.stopwatch-mode .sw-face { display: block; }
+.timer-ring-wrap.stopwatch-mode .timer-center { position: static; margin-top: -4px; }
+.timer-ring-wrap.stopwatch-mode .timer-readout { font-size: 1.75rem; padding: 3px 16px; border-radius: 10px; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.7); letter-spacing: 0.06em; }
+.sw-case { fill: url(#swCase); stroke: rgba(0, 0, 0, 0.5); stroke-width: 1; }
+.sw-face-bg { fill: url(#swFace); stroke: rgba(0, 0, 0, 0.7); stroke-width: 2; }
+.sw-metal { fill: url(#swCase); stroke: rgba(0, 0, 0, 0.55); stroke-width: 1; }
+.sw-knurl { stroke: rgba(0, 0, 0, 0.45); stroke-width: 1.2; fill: none; }
+.sw-btn { cursor: pointer; outline: none; transition: transform 0.12s ease, filter 0.12s ease; }
+.sw-btn:hover { filter: brightness(1.2); }
+.sw-btn:focus-visible .sw-metal { stroke: var(--rose-gold, #f1c3b0); stroke-width: 2; }
+#sw-crown:active .sw-metal { transform: translateY(2px); }
+.sw-tick { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; }
+.sw-tick-major { stroke: var(--gold-bright); stroke-width: 2; }
+.sw-num { fill: var(--gold-bright); font-size: 10px; font-family: 'Cinzel', serif; text-anchor: middle; }
+.sw-sub { fill: rgba(0, 0, 0, 0.35); stroke: color-mix(in srgb, var(--gold-main) 55%, transparent); stroke-width: 1.2; }
+.sw-subnum { fill: color-mix(in srgb, var(--gold-bright) 80%, transparent); font-size: 5.5px; text-anchor: middle; }
+.sw-hand { stroke: var(--gold-bright); stroke-width: 1.7; stroke-linecap: round; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--gold-bright) 60%, transparent)); }
+.sw-hand-min { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.sw-counter { fill: var(--gold-bright); }
+.sw-cap { fill: url(#swCase); stroke: rgba(0, 0, 0, 0.6); stroke-width: 1; }
+.sw-cap-in { fill: #0a0b10; }
+.sw-shine { fill: none; stroke: url(#swShine); stroke-width: 7; stroke-linecap: round; opacity: 0.7; }
+.sw-laps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.8rem; }
+.sw-laps li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; padding: 5px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); }
+.sw-laps .split { color: var(--gold-bright); }
+.sw-laps .total { color: var(--muted); }
+
+/* ===== Layout: boxes line up in tidy rows on a laptop ===== */
+.workspace-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; grid-template-areas: "cultivate realms" "today today"; }
+.workspace-grid > .col-left, .workspace-grid > .col-right { display: contents; }
+.panel-cultivate { grid-area: cultivate; }
+.panel-realms { grid-area: realms; }
+.panel-today { grid-area: today; }
+.panel-cultivate, .panel-realms { display: flex; flex-direction: column; }
+.panel-realms .subsection-first { flex: 1; }
+.panel-today { display: grid; grid-template-columns: 1fr 1fr; }
+.panel-today .subsection-first { padding-right: 30px; }
+.panel-today .subsection { margin-top: 0; padding-top: 0; border-top: 0; padding-left: 30px; border-left: 1px solid rgba(241, 195, 176, 0.16); }
+@media (max-width: 1080px) {
+  .workspace-grid { grid-template-columns: 1fr; grid-template-areas: "cultivate" "realms" "today"; }
+  .panel-today { display: block; }
+  .panel-today .subsection-first { padding-right: 0; }
+  .panel-today .subsection { margin-top: 22px; padding-top: 20px; padding-left: 0; border-left: 0; border-top: 1px solid rgba(241, 195, 176, 0.16); }
+}
+
+/* ===== Elegant countdown dial ===== */
+.timer-ring-wrap { width: 250px; height: 250px; }
+.timer-ring { transform: none; overflow: visible; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55)); }
+.cd-case { fill: none; stroke: url(#cdCase); stroke-width: 6; }
+.cd-face { fill: url(#cdFace); stroke: rgba(0, 0, 0, 0.7); stroke-width: 2; }
+.cd-watermark { fill: var(--gold-main); opacity: 0.07; font-family: 'Noto Serif SC', serif; font-size: 118px; font-weight: 700; }
+.cd-tick { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1; transition: stroke 0.4s ease; }
+.cd-tick.major { stroke: rgba(255, 255, 255, 0.4); stroke-width: 1.6; }
+.cd-tick.lit { stroke: var(--gold-bright); }
+.cd-orbit { fill: none; stroke: color-mix(in srgb, var(--gold-main) 35%, transparent); stroke-width: 0.8; stroke-dasharray: 1.5 5.5; transform-origin: 110px 110px; }
+.timer-ring-wrap.running .cd-orbit { animation: cdSpin 48s linear infinite; }
+@keyframes cdSpin { to { transform: rotate(360deg); } }
+.timer-ring-bg { stroke: rgba(255, 255, 255, 0.07); stroke-width: 5; }
+.timer-ring-fg { stroke: url(#cdArc); stroke-width: 5; filter: drop-shadow(0 0 7px color-mix(in srgb, var(--gold-bright) 55%, transparent)); }
+.cd-bead { fill: #fff; }
+.cd-bead-glow { fill: color-mix(in srgb, var(--gold-bright) 55%, transparent); filter: blur(3px); }
+.timer-ring-wrap.running .cd-bead-glow { animation: beadPulse 2.4s ease-in-out infinite; }
+@keyframes beadPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.cd-orn path { fill: var(--gold-main); opacity: 0.85; }
+.cd-shine { fill: none; stroke: url(#cdShine); stroke-width: 7; stroke-linecap: round; opacity: 0.7; }
+.timer-ring-wrap:not(.stopwatch-mode) .timer-readout {
+  font-size: 2.8rem; font-weight: 500; letter-spacing: 0.05em;
+  background: linear-gradient(180deg, #ffffff 10%, var(--gold-bright) 60%, var(--gold-main) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--gold-main) 40%, transparent));
+}
+.timer-ring-wrap:not(.stopwatch-mode) .timer-status { margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .timer-ring-wrap.running .cd-orbit, .timer-ring-wrap.running .cd-bead-glow { animation: none; } }
+
+/* ===== Typography: Cinzel headings, Cormorant for prose, Inter for UI ===== */
+:root { --font-serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif; }
+body { line-height: 1.55; }
+.mono { font-variant-numeric: tabular-nums; }
+.card-header h3, .fold > summary h3 {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; letter-spacing: 0.1em;
+  background: linear-gradient(100deg, var(--gold-bright), var(--gold-main)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.card-header h3::after { content: ""; display: block; width: 34px; height: 2px; margin-top: 6px; background: linear-gradient(90deg, var(--gold-main), transparent); }
+.fold > summary h3::after { display: none; }
+.eyebrow { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; color: color-mix(in srgb, var(--gold-main) 65%, var(--muted)); }
+.label-tiny { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.12em; }
+.field label, .field .label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--gold-main) 45%, var(--muted)); }
+.card-tag { font-family: var(--font-display); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.substage-badge { font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.1em; }
+.diff-title { font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.06em; }
+.stage-label { font-size: 0.68rem; letter-spacing: 0.06em; }
+.realm-name {
+  font-size: 2.2rem; letter-spacing: 0.06em;
+  background: linear-gradient(180deg, #ffffff 15%, var(--gold-bright) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 14px color-mix(in srgb, var(--gold-main) 35%, transparent));
+}
+.realm-lore, .bt-trial-desc, .exam-intro, .draw-desc { font-family: var(--font-serif); font-style: italic; font-size: 1.12rem; line-height: 1.45; color: color-mix(in srgb, var(--ivory) 80%, transparent); }
+.draw-desc, .exam-intro { font-size: 1.02rem; }
+.brand-subtitle { font-family: var(--font-serif); font-style: italic; font-size: 1.02rem; letter-spacing: 0.02em; }
+.timer-status { font-family: var(--font-display); font-size: 0.68rem; letter-spacing: 0.24em; }
+.btn { letter-spacing: 0.03em; }
+.modal-header h2 { letter-spacing: 0.07em; }
+.toast { font-weight: 500; }
+
+/* ===== Polish ===== */
+.card-header { flex-wrap: wrap; gap: 8px 12px; }
+.cd-watermark { opacity: 0.05; }
+.timer-ring-wrap:not(.stopwatch-mode) .timer-status { letter-spacing: 0.2em; }
+.panel-goal .goal-top .eyebrow { display: none; }
+.panel-goal .goal-top { justify-content: flex-start; }
+@media (max-width: 480px) {
+  .card-header h3, .fold > summary h3 { font-size: 1rem; letter-spacing: 0.07em; }
+}
+
 </style>
 
 <style>
@@ -2042,7 +2160,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.5v13l11-6.5z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="2.6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2" fill="currentColor" stroke="none"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/></symbol><symbol id="i-reroll" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5v4h-4"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 10v4l2.5 1.5M9.5 3.5h5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13l5-5 5 5M5 4h14"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9.5 5V3.8h5V5M9 11h6M9 15h6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7M10 11v5M14 11v5"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.9 6.6L20.5 12l-6.6 1.9L12 20.5l-1.9-6.6L3.5 12l6.6-1.9z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.6c0 4.4-3 7.8-7 9.6-4-1.8-7-5.2-7-9.6V5.8z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3M12 13v4M8.5 20h7M10 17h4"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><rect x="4.5" y="6" width="10" height="14" rx="2" transform="rotate(-8 9.5 13)"/><rect x="9.5" y="4" width="10" height="14" rx="2" transform="rotate(8 14.5 11)"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.2"/><path d="M8.6 3.5L12 9.3l3.4-5.8M12 12v5"/></symbol><symbol id="i-scroll" viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8.5A2.5 2.5 0 0 1 6 17.5V5.5A1.5 1.5 0 0 1 7.5 4"/><path d="M9.5 9h6M9.5 13h6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.6-1.6"/></symbol><symbol id="i-swords" viewBox="0 0 24 24"><path d="M4.5 19.5L15 9M13 5.5l5.5-1-1 5.5M19.5 19.5L9 9M11 5.5l-5.5-1 1 5.5"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c4 0 6.5-2.7 6.5-6.2 0-3.4-2.4-5-3.6-7.3-.5 1.8-1.6 2.7-2.6 3C13 8 12.6 5 10.3 3 10.5 7 6.5 9.2 6.5 14.8 6.5 18.3 8.4 21 12 21z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17.3v.2" stroke-width="2.2"/></symbol><symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 4l6 8-6 8-6-8z"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></symbol></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.5v13l11-6.5z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="2.6"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2" fill="currentColor" stroke="none"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/></symbol><symbol id="i-reroll" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5v4h-4"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 10v4l2.5 1.5M9.5 3.5h5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13l5-5 5 5M5 4h14"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9.5 5V3.8h5V5M9 11h6M9 15h6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7M10 11v5M14 11v5"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.9 6.6L20.5 12l-6.6 1.9L12 20.5l-1.9-6.6L3.5 12l6.6-1.9z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.6c0 4.4-3 7.8-7 9.6-4-1.8-7-5.2-7-9.6V5.8z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3M12 13v4M8.5 20h7M10 17h4"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><rect x="4.5" y="6" width="10" height="14" rx="2" transform="rotate(-8 9.5 13)"/><rect x="9.5" y="4" width="10" height="14" rx="2" transform="rotate(8 14.5 11)"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.2"/><path d="M8.6 3.5L12 9.3l3.4-5.8M12 12v5"/></symbol><symbol id="i-scroll" viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8.5A2.5 2.5 0 0 1 6 17.5V5.5A1.5 1.5 0 0 1 7.5 4"/><path d="M9.5 9h6M9.5 13h6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.6-1.6"/></symbol><symbol id="i-swords" viewBox="0 0 24 24"><path d="M4.5 19.5L15 9M13 5.5l5.5-1-1 5.5M19.5 19.5L9 9M11 5.5l-5.5-1 1 5.5"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c4 0 6.5-2.7 6.5-6.2 0-3.4-2.4-5-3.6-7.3-.5 1.8-1.6 2.7-2.6 3C13 8 12.6 5 10.3 3 10.5 7 6.5 9.2 6.5 14.8 6.5 18.3 8.4 21 12 21z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17.3v.2" stroke-width="2.2"/></symbol><symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 4l6 8-6 8-6-8z"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></symbol><symbol id="i-purify" viewBox="0 0 24 24"><path d="M12 3.5c3 3.7 5.5 6.5 5.5 9.7a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6 5.5-9.7z"/><path d="M9.6 14a2.5 2.5 0 0 0 2.4 2.4"/></symbol></defs></svg>
     <div class="ink-backdrop" aria-hidden="true">
     <div class="ink-wash ink-wash-1"></div>
     <div class="ink-wash ink-wash-2"></div>
@@ -2062,6 +2180,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
         <button id="btn-purify-quick" class="btn btn-cinnabar btn-sm" type="button">
           Purify via Study Session
         </button>
+        <button id="btn-use-purifier" class="btn btn-ghost-gold btn-sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-purify"/></svg> <span id="purifier-label">Use Meridian Purifier (0)</span></button>
       </div>
     </div>
   </div>
@@ -2198,6 +2317,10 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
               <span>Rest Tokens</span>
               <strong id="rest-tokens-val" class="mono gold-text">0 / 2</strong>
             </div>
+            <div class="mult-row">
+              <span>Purifiers</span>
+              <strong id="purifiers-val" class="mono gold-text">0 / 2</strong>
+            </div>
             <div class="mult-next" id="streak-next-tier">
               Cultivate 2 days in a row for 1.15× Qi
             </div>
@@ -2279,9 +2402,50 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 
           <div class="timer-display-stage">
             <div class="timer-ring-wrap">
-              <svg class="timer-ring" viewBox="0 0 180 180" aria-hidden="true">
-                <circle class="timer-ring-bg" cx="90" cy="90" r="80" />
-                <circle id="timer-ring-progress" class="timer-ring-fg" cx="90" cy="90" r="80" />
+              <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cdCase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold-bright)"/><stop offset="0.5" style="stop-color:var(--gold-main)"/><stop offset="1" style="stop-color:var(--gold-dark)"/></linearGradient>
+                  <radialGradient id="cdFace" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#1c2030"/><stop offset="1" stop-color="#06070b"/></radialGradient>
+                  <linearGradient id="cdArc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold-dark)"/><stop offset="0.55" style="stop-color:var(--gold-main)"/><stop offset="1" style="stop-color:var(--gold-bright)"/></linearGradient>
+                  <linearGradient id="cdShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.3"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                </defs>
+                <circle class="cd-case" cx="110" cy="110" r="106"/>
+                <circle class="cd-face" cx="110" cy="110" r="99"/>
+                <text class="cd-watermark" x="110" y="150" text-anchor="middle">静</text>
+                <g id="cd-ticks"></g>
+                <circle class="cd-orbit" cx="110" cy="110" r="66"/>
+                <g transform="rotate(-90 110 110)">
+                  <circle class="timer-ring-bg" cx="110" cy="110" r="80" />
+                  <circle id="timer-ring-progress" class="timer-ring-fg" cx="110" cy="110" r="80" />
+                </g>
+                <g id="cd-bead"><circle class="cd-bead-glow" cx="110" cy="30" r="10"/><circle class="cd-bead" cx="110" cy="30" r="4.2"/></g>
+                <g class="cd-orn"><path d="M110 8.5l2.6 3-2.6 3-2.6-3z"/><path d="M110 205.5l2.6 3-2.6 3-2.6-3z"/></g>
+                <path class="cd-shine" d="M34 96A84 84 0 0 1 104 34"/>
+              </svg>
+<svg id="sw-face" class="sw-face" viewBox="0 0 220 250" role="img" aria-label="Stopwatch dial">
+                <defs>
+                  <linearGradient id="swCase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold-bright)"/><stop offset="0.5" style="stop-color:var(--gold-main)"/><stop offset="1" style="stop-color:var(--gold-dark)"/></linearGradient>
+                  <radialGradient id="swFace" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#1c2030"/><stop offset="1" stop-color="#06070b"/></radialGradient>
+                  <linearGradient id="swShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.3"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                </defs>
+                <g id="sw-crown" class="sw-btn" role="button" tabindex="0" aria-label="Start or pause"><title>Start / pause</title>
+                  <rect class="sw-metal" x="97" y="19" width="26" height="16" rx="4"/><rect class="sw-metal" x="103" y="33" width="14" height="12"/>
+                  <path class="sw-knurl" d="M102 23v8M107 23v8M113 23v8M118 23v8"/></g>
+                <g id="sw-lap-btn" class="sw-btn" role="button" tabindex="0" aria-label="Lap" transform="translate(193.1 90) rotate(60)"><title>Lap</title>
+                  <rect class="sw-metal" x="-6.5" y="-18" width="13" height="16" rx="3"/></g>
+                <g id="sw-reset-btn" class="sw-btn" role="button" tabindex="0" aria-label="Reset" transform="translate(193.1 186) rotate(120)"><title>Reset</title>
+                  <rect class="sw-metal" x="-6.5" y="-18" width="13" height="16" rx="3"/></g>
+                <circle class="sw-case" cx="110" cy="138" r="96"/>
+                <circle class="sw-face-bg" cx="110" cy="138" r="89"/>
+                <g id="sw-ticks"></g>
+                <g id="sw-nums"></g>
+                <circle class="sw-sub" cx="110" cy="106" r="20"/>
+                <g id="sw-subticks"></g>
+                <line id="sw-minute" class="sw-hand-min" x1="110" y1="106" x2="110" y2="91"/>
+                <circle class="sw-cap-in" cx="110" cy="106" r="1.8"/>
+                <g id="sw-second"><line class="sw-hand" x1="110" y1="155" x2="110" y2="61"/><circle class="sw-counter" cx="110" cy="155" r="3.2"/></g>
+                <circle class="sw-cap" cx="110" cy="138" r="5.5"/><circle class="sw-cap-in" cx="110" cy="138" r="2"/>
+                <path class="sw-shine" d="M30 112A82 82 0 0 1 104 52"/>
               </svg>
               <div class="timer-center">
                 <div id="timer-readout" class="timer-readout mono">25:00</div>
@@ -2295,8 +2459,10 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
             <button id="btn-timer-start" class="btn btn-gold" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Begin Session</button>
             <button id="btn-timer-pause" class="btn btn-ghost-gold hidden" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg> Pause</button>
             <button id="btn-timer-finish" class="btn btn-jade hidden" type="button"><svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg> End &amp; Record</button>
+            <button id="btn-timer-lap" class="btn btn-ghost-gold hidden" type="button"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg> Lap</button>
             <button id="btn-timer-reset" class="btn btn-ghost-muted" type="button"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg> Reset</button>
           </div>
+          <ol id="sw-laps" class="sw-laps hidden" aria-label="Lap times"></ol>
 
           <div class="ambience-row">
             <label for="select-ambience">Focus sound</label>
@@ -2943,6 +3109,7 @@ window.REALM_EMBLEMS = {
       restDays: [],
       doubleQiNext: false,
       qiRemainder: 0,
+      purifiers: 0,
       effects: 'auto',
       activeTimer: null,
       cultivatorName: '',
@@ -2980,6 +3147,7 @@ window.REALM_EMBLEMS = {
       merged.qiRemainder = Math.max(0, Math.min(1, Number(merged.qiRemainder) || 0));
       if (!merged.activeTimer || typeof merged.activeTimer !== 'object') merged.activeTimer = null;
       if (!['auto', 'on', 'off'].includes(merged.effects)) merged.effects = 'auto';
+      merged.purifiers = Math.max(0, Math.min(2, Math.floor(Number(merged.purifiers) || 0)));
       merged.cultivatorName = typeof merged.cultivatorName === 'string' ? merged.cultivatorName.slice(0, 24) : '';
       if (!merged.ambience || typeof merged.ambience !== 'object') merged.ambience = { mode: 'off', volume: 50 };
       if (!['off', 'auto', 'rain', 'brown', 'fire', 'electronic'].includes(merged.ambience.mode)) merged.ambience.mode = 'off';
@@ -3016,6 +3184,7 @@ window.REALM_EMBLEMS = {
   /* -------------------- Streak & Deviation Evaluation -------------------- */
   const REST_TOKEN_INTERVAL = 8;
   const REST_TOKEN_MAX = 2;
+  const PURIFIER_MAX = 2;
 
   // The latest day that counts toward keeping the streak alive: a study day or a rest day
   function effectiveLastDate() {
@@ -3123,6 +3292,7 @@ window.REALM_EMBLEMS = {
     deviationBanner: document.getElementById('qi-deviation-banner'),
     deviationReason: document.getElementById('qi-deviation-reason'),
     btnPurifyQuick: document.getElementById('btn-purify-quick'),
+    btnUsePurifier: document.getElementById('btn-use-purifier'),
 
     headerTotalQi: document.getElementById('header-total-qi'),
     btnSoundToggle: document.getElementById('btn-sound-toggle'),
@@ -3369,6 +3539,8 @@ window.REALM_EMBLEMS = {
     status: 'idle', // 'idle' | 'running' | 'paused'
     elapsedSeconds: 0,
     intervalId: null,
+    elapsedMs: 0,
+    laps: [],
     anchorMs: 0 // the clock time the session would have started at; elapsed time is always measured from this
   };
   const MAX_TIMER_SECONDS = 12 * 3600;
@@ -3376,13 +3548,15 @@ window.REALM_EMBLEMS = {
   // Elapsed time comes from the real clock, so it stays correct even if the phone pauses this page in the background
   function syncElapsed() {
     if (timer.status !== 'running') return;
-    timer.elapsedSeconds = Math.min(MAX_TIMER_SECONDS, Math.max(0, Math.floor((Date.now() - timer.anchorMs) / 1000)));
+    const ms = Math.min(MAX_TIMER_SECONDS * 1000, Math.max(0, Date.now() - timer.anchorMs));
+    timer.elapsedMs = ms;
+    timer.elapsedSeconds = Math.floor(ms / 1000);
   }
 
   function persistTimer() {
     state.activeTimer = timer.status === 'idle' ? null : {
       status: timer.status, mode: timer.mode, presetMinutes: timer.presetMinutes,
-      elapsedSeconds: timer.elapsedSeconds, anchorMs: timer.anchorMs
+      elapsedSeconds: timer.elapsedSeconds, elapsedMs: timer.elapsedMs, laps: timer.laps, anchorMs: timer.anchorMs
     };
     saveState();
   }
@@ -3412,7 +3586,17 @@ window.REALM_EMBLEMS = {
       progress = (timer.elapsedSeconds % 3600) / 3600;
     }
 
-    el.timerReadout.textContent = formatMMSS(displaySec);
+    if (timer.mode === 'stopwatch') {
+      el.timerReadout.textContent = formatStopwatch(currentMs());
+      renderStopwatch();
+      manageStopwatchLoop();
+    } else {
+      el.timerReadout.textContent = formatMMSS(displaySec);
+      renderCountdownFace(progress);
+    }
+    document.querySelector('.timer-ring-wrap').classList.toggle('running', timer.status === 'running');
+    document.getElementById('btn-timer-lap').classList.toggle('hidden', !(timer.mode === 'stopwatch' && timer.status === 'running'));
+    renderLaps();
     const offset = RING_CIRCUMFERENCE * (1 - progress);
     el.timerRingProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
     el.timerRingProgress.style.strokeDashoffset = String(offset);
@@ -3435,7 +3619,7 @@ window.REALM_EMBLEMS = {
       el.btnTimerPause.classList.add('hidden');
       el.btnTimerFinish.classList.add('hidden');
     } else if (timer.status === 'running') {
-      el.timerStatusLabel.textContent = 'Cultivating in Seclusion...';
+      el.timerStatusLabel.textContent = 'In Seclusion';
       el.btnTimerStart.classList.add('hidden');
       el.btnTimerPause.classList.remove('hidden');
       el.btnTimerFinish.classList.remove('hidden');
@@ -3451,7 +3635,7 @@ window.REALM_EMBLEMS = {
   function startTimer() {
     if (timer.status === 'running') return;
     timer.status = 'running';
-    timer.anchorMs = Date.now() - timer.elapsedSeconds * 1000;
+    timer.anchorMs = Date.now() - (timer.elapsedMs || timer.elapsedSeconds * 1000);
     clearInterval(timer.intervalId);
     timer.intervalId = setInterval(tickTimer, 1000);
     persistTimer();
@@ -3484,6 +3668,8 @@ window.REALM_EMBLEMS = {
     timer.intervalId = null;
     timer.status = 'idle';
     timer.elapsedSeconds = 0;
+    timer.elapsedMs = 0;
+    timer.laps = [];
     persistTimer();
     updateTimerUI();
   }
@@ -3514,6 +3700,8 @@ window.REALM_EMBLEMS = {
     el.inputSessionNote.value = '';
     timer.status = 'idle';
     timer.elapsedSeconds = 0;
+    timer.elapsedMs = 0;
+    timer.laps = [];
     updateTimerUI();
   }
 
@@ -3525,6 +3713,8 @@ window.REALM_EMBLEMS = {
     setTimerMode(t.mode === 'stopwatch' ? 'stopwatch' : 'countdown');
     setPresetMinutes(t.presetMinutes);
     timer.elapsedSeconds = Math.max(0, Math.floor(Number(t.elapsedSeconds) || 0));
+    timer.elapsedMs = Math.max(0, Number(t.elapsedMs) || timer.elapsedSeconds * 1000);
+    timer.laps = Array.isArray(t.laps) ? t.laps.filter((x) => x && Number.isFinite(x.total)).slice(-50) : [];
     if (t.status === 'paused') { timer.status = 'paused'; updateTimerUI(); return; }
     timer.anchorMs = t.anchorMs;
     timer.status = 'running';
@@ -3544,6 +3734,7 @@ window.REALM_EMBLEMS = {
     el.tabModeStopwatch.classList.toggle('active', mode === 'stopwatch');
     el.tabModeStopwatch.setAttribute('aria-selected', String(mode === 'stopwatch'));
     el.timerPresets.classList.toggle('hidden', mode === 'stopwatch');
+    document.querySelector('.timer-ring-wrap').classList.toggle('stopwatch-mode', mode === 'stopwatch');
     updateTimerUI();
   }
 
@@ -3556,6 +3747,7 @@ window.REALM_EMBLEMS = {
     });
     if (timer.status === 'idle') {
       timer.elapsedSeconds = 0;
+      timer.elapsedMs = 0;
     }
     updateTimerUI();
   }
@@ -3567,6 +3759,10 @@ window.REALM_EMBLEMS = {
       el.deviationReason.textContent =
         state.deviationReason ||
         'You missed a day of cultivation. Your meridians are unstable (−25% Qi efficiency) until purified.';
+      const havePurifiers = state.purifiers || 0;
+      el.btnUsePurifier.disabled = havePurifiers < 1;
+      document.getElementById('purifier-label').textContent = `Use Meridian Purifier (${havePurifiers})`;
+      el.btnUsePurifier.title = havePurifiers < 1 ? 'Win one from a lucky draw' : 'Clear the penalty now';
       el.realmHero.classList.add('deviation-state');
       el.streakPanel.classList.add('deviated');
       el.streakStatusDot.className = 'status-dot deviated';
@@ -4326,10 +4522,10 @@ window.REALM_EMBLEMS = {
   }
 
   function rollPrize(source, percent) {
-    let weights = [55, 22, 8, 6, 6, 3]; // small Qi, medium Qi, large Qi, double Qi, title, rest token
-    if (source === 'exam' && percent >= 95) weights = [28, 28, 16, 10, 10, 8];
-    else if (source === 'exam' && percent >= 85) weights = [40, 28, 12, 8, 7, 5];
-    const kinds = ['qiSmall', 'qiMed', 'qiLarge', 'double', 'title', 'rest'];
+    let weights = [52, 22, 8, 6, 6, 3, 3]; // small Qi, medium Qi, large Qi, double Qi, title, rest token, Meridian Purifier
+    if (source === 'exam' && percent >= 95) weights = [26, 28, 16, 10, 10, 8, 2];
+    else if (source === 'exam' && percent >= 85) weights = [38, 28, 12, 8, 7, 5, 2];
+    const kinds = ['qiSmall', 'qiMed', 'qiLarge', 'double', 'title', 'rest', 'purifier'];
     let r = Math.random() * 100, i = 0;
     for (; i < weights.length - 1; i++) { if (r < weights[i]) break; r -= weights[i]; }
     let kind = kinds[i];
@@ -4337,6 +4533,7 @@ window.REALM_EMBLEMS = {
     const freeTitles = TITLES.filter((t) => !owned.includes(t));
     if (kind === 'title' && !freeTitles.length) kind = 'qiMed';
     if (kind === 'rest' && state.restTokens >= REST_TOKEN_MAX) kind = 'qiLarge';
+    if (kind === 'purifier' && (state.purifiers || 0) >= PURIFIER_MAX) kind = 'qiLarge';
     const qiAmt = { qiSmall: 5, qiMed: 10, qiLarge: 20 }; // small gifts: even the largest is about an hour of Deep Practice
     if (kind in qiAmt) {
       const amt = qiAmt[kind];
@@ -4351,6 +4548,10 @@ window.REALM_EMBLEMS = {
       const t = freeTitles[Math.floor(Math.random() * freeTitles.length)];
       state.titles.push(t); state.activeTitle = t;
       return { icon: 'medal', rarity: 'epic', name: `Title: ${t}`, desc: 'A new title now shines beside your realm.' };
+    }
+    if (kind === 'purifier') {
+      state.purifiers = (state.purifiers || 0) + 1;
+      return { icon: 'purify', rarity: 'epic', name: 'Meridian Purifier', desc: 'Clears a Qi Deviation. Use it from the warning banner.' };
     }
     state.restTokens += 1;
     return { icon: 'shield', rarity: 'legendary', name: 'Rest-Day Token', desc: 'Protects your streak on one missed day.' };
@@ -4527,6 +4728,8 @@ window.REALM_EMBLEMS = {
     const tv = document.getElementById('rest-tokens-val');
     if (!tv) return;
     tv.textContent = `${state.restTokens} / ${REST_TOKEN_MAX}`;
+    const pv = document.getElementById('purifiers-val');
+    if (pv) pv.textContent = `${state.purifiers || 0} / ${PURIFIER_MAX}`;
     const nextMile = (Math.floor(state.streak / REST_TOKEN_INTERVAL) + 1) * REST_TOKEN_INTERVAL;
     document.getElementById('rest-token-hint').textContent = state.restTokens >= REST_TOKEN_MAX
       ? 'Vault full. A token covers one missed day.'
@@ -4960,6 +5163,135 @@ window.REALM_EMBLEMS = {
     sel.addEventListener('change', () => { state.effects = sel.value; saveState(); RealmFX.refresh(); update(); });
   }
 
+
+  /* -------------------- Classic stopwatch face -------------------- */
+  const SW = { cx: 110, cy: 138, scy: 106 };
+  let swBuilt = false, swRaf = 0;
+  const swReduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function buildStopwatchFace() {
+    if (swBuilt) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (text !== undefined) e.textContent = text; return e; };
+    const pt = (cx, cy, r, deg) => [cx + r * Math.sin((deg * Math.PI) / 180), cy - r * Math.cos((deg * Math.PI) / 180)];
+    const ticks = document.getElementById('sw-ticks'), nums = document.getElementById('sw-nums'), sub = document.getElementById('sw-subticks');
+    for (let i = 0; i < 60; i++) {
+      const major = i % 5 === 0, [x1, y1] = pt(SW.cx, SW.cy, 86, i * 6), [x2, y2] = pt(SW.cx, SW.cy, major ? 77 : 81.5, i * 6);
+      ticks.appendChild(mk('line', { class: major ? 'sw-tick sw-tick-major' : 'sw-tick', x1, y1, x2, y2 }));
+    }
+    for (let n = 10; n <= 60; n += 10) { const [x, y] = pt(SW.cx, SW.cy, 66, n * 6); nums.appendChild(mk('text', { class: 'sw-num', x, y: y + 3.5 }, String(n))); }
+    for (let i = 0; i < 30; i++) {
+      const major = i % 5 === 0, [x1, y1] = pt(SW.cx, SW.scy, 19, i * 12), [x2, y2] = pt(SW.cx, SW.scy, major ? 15.5 : 17, i * 12);
+      sub.appendChild(mk('line', { class: major ? 'sw-tick sw-tick-major' : 'sw-tick', x1, y1, x2, y2 }));
+    }
+    [[10, 120], [20, 240]].forEach(([n, deg]) => { const [x, y] = pt(SW.cx, SW.scy, 10.5, deg); sub.appendChild(mk('text', { class: 'sw-subnum', x, y: y + 2 }, String(n))); });
+    swBuilt = true;
+  }
+
+  // Elegant countdown dial: 60 ticks that light up as time passes, and a glowing bead on the arc
+  let cdBuilt = false, cdLit = -1;
+  function buildCountdownFace() {
+    if (cdBuilt) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const g = document.getElementById('cd-ticks');
+    for (let i = 0; i < 60; i++) {
+      const major = i % 5 === 0, a = (i * 6 * Math.PI) / 180;
+      const r1 = 94, r2 = major ? 87 : 90.5;
+      const ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('class', major ? 'cd-tick major' : 'cd-tick');
+      ln.setAttribute('x1', 110 + r1 * Math.sin(a)); ln.setAttribute('y1', 110 - r1 * Math.cos(a));
+      ln.setAttribute('x2', 110 + r2 * Math.sin(a)); ln.setAttribute('y2', 110 - r2 * Math.cos(a));
+      g.appendChild(ln);
+    }
+    cdBuilt = true;
+  }
+  function renderCountdownFace(progress) {
+    buildCountdownFace();
+    document.getElementById('cd-bead').setAttribute('transform', `rotate(${(progress * 360).toFixed(2)} 110 110)`);
+    const lit = Math.floor(progress * 60);
+    if (lit !== cdLit) {
+      cdLit = lit;
+      document.querySelectorAll('#cd-ticks .cd-tick').forEach((t, i) => t.classList.toggle('lit', i < lit));
+    }
+  }
+
+  function currentMs() {
+    if (timer.status === 'running') return Math.min(MAX_TIMER_SECONDS * 1000, Math.max(0, Date.now() - timer.anchorMs));
+    return timer.elapsedMs || timer.elapsedSeconds * 1000;
+  }
+
+  function formatStopwatch(ms) {
+    const total = Math.floor(ms / 10), cs = total % 100, s = Math.floor(total / 100);
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    const p = (n) => String(n).padStart(2, '0');
+    return h > 0 ? `${h}:${p(m)}:${p(sec)}` : `${p(m)}:${p(sec)}.${p(cs)}`;
+  }
+
+  function renderStopwatch() {
+    buildStopwatchFace();
+    const ms = currentMs();
+    const snap = swReduceMotion();
+    const secMs = snap ? Math.floor(ms / 1000) * 1000 : ms;
+    const secDeg = ((secMs % 60000) / 60000) * 360;
+    const minDeg = (((snap ? Math.floor(ms / 60000) * 60000 : ms) % 1800000) / 1800000) * 360;
+    document.getElementById('sw-second').setAttribute('transform', `rotate(${secDeg.toFixed(2)} ${SW.cx} ${SW.cy})`);
+    document.getElementById('sw-minute').setAttribute('transform', `rotate(${minDeg.toFixed(2)} ${SW.cx} ${SW.scy})`);
+    if (timer.mode === 'stopwatch') el.timerReadout.textContent = formatStopwatch(ms);
+  }
+
+  // The second hand sweeps smoothly while running (it snaps once a second if the phone asks for reduced motion)
+  function manageStopwatchLoop() {
+    const want = timer.mode === 'stopwatch' && timer.status === 'running' && !swReduceMotion();
+    if (want && !swRaf) {
+      const loop = () => {
+        if (timer.mode !== 'stopwatch' || timer.status !== 'running') { swRaf = 0; return; }
+        renderStopwatch();
+        swRaf = requestAnimationFrame(loop);
+      };
+      swRaf = requestAnimationFrame(loop);
+    }
+    if (!want && swRaf) { cancelAnimationFrame(swRaf); swRaf = 0; }
+  }
+
+  function lapTimer() {
+    if (timer.mode !== 'stopwatch' || timer.status !== 'running') return;
+    const total = currentMs();
+    const prev = timer.laps.length ? timer.laps[timer.laps.length - 1].total : 0;
+    timer.laps.push({ total, split: total - prev });
+    timer.laps = timer.laps.slice(-50);
+    persistTimer();
+    renderLaps();
+  }
+
+  function renderLaps() {
+    const list = document.getElementById('sw-laps');
+    if (!list) return;
+    const show = timer.mode === 'stopwatch' && timer.laps.length > 0;
+    list.classList.toggle('hidden', !show);
+    if (!show) { list.innerHTML = ''; return; }
+    const first = Math.max(0, timer.laps.length - 6);
+    list.innerHTML = timer.laps.slice(first).map((l, i) => ({ l, n: first + i + 1 })).reverse()
+      .map(({ l, n }) => `<li><span>Lap ${n}</span><span class="mono split">+${formatStopwatch(l.split)}</span><span class="mono total">${formatStopwatch(l.total)}</span></li>`).join('');
+  }
+
+  function initStopwatch() {
+    buildStopwatchFace();
+    buildCountdownFace();
+    const press = (id, fn) => {
+      const node = document.getElementById(id);
+      node.addEventListener('click', fn);
+      node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+    };
+    press('sw-crown', () => (timer.status === 'running' ? el.btnTimerPause.click() : el.btnTimerStart.click()));
+    press('sw-lap-btn', lapTimer);
+    press('sw-reset-btn', () => {
+      if (timer.status === 'running') showToast('Pause the stopwatch first, then reset.', 'gold');
+      else el.btnTimerReset.click();
+    });
+    document.getElementById('btn-timer-lap').addEventListener('click', lapTimer);
+    renderStopwatch();
+  }
+
   function initAmbience() {
     const sel = document.getElementById('select-ambience');
     const rng = document.getElementById('range-ambience');
@@ -5191,6 +5523,16 @@ window.REALM_EMBLEMS = {
     });
 
     // Qi Deviation banner actions
+    el.btnUsePurifier.addEventListener('click', () => {
+      if (!state.qiDeviation || (state.purifiers || 0) < 1) return;
+      state.purifiers -= 1;
+      state.qiDeviation = false;
+      state.deviationReason = '';
+      saveState();
+      renderAll();
+      showToast('Meridian Purifier used. Your meridians are clear. Log a session today to start a new streak!', 'jade', 'purify');
+    });
+
     el.btnPurifyQuick.addEventListener('click', () => {
       setTimerMode('countdown');
       setPresetMinutes(15);
@@ -5379,6 +5721,7 @@ window.REALM_EMBLEMS = {
     initInsights();
     initExtras();
     document.addEventListener('touchstart', () => {}, { passive: true }); // lets iPhone show the button press glow
+    initStopwatch();
     restoreTimer();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) tickTimer(true); });
     window.addEventListener('pageshow', () => tickTimer(true));
